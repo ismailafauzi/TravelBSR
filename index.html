@@ -3,227 +3,179 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BSR Umroh dan Travel - Purwakarta</title>
+  <title>BSR Umroh &amp; Travel - Kantor Pusat Purwakarta</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
-    :root {
-      --bsr-navy: #071937;
-      --bsr-blue: #0b4fd6;
-      --bsr-blue-bright: #1d6fff;
-      --bsr-gold: #d9a441;
-    }
     body {
-      background:
-        radial-gradient(circle at 85% 10%, rgba(29, 111, 255, 0.22), transparent 36%),
-        radial-gradient(circle at 12% 22%, rgba(217, 164, 65, 0.14), transparent 32%),
-        #061329;
-      color: #e6eefc;
-    }
-    .glass-panel {
-      background: rgba(11, 28, 58, 0.82);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(112, 165, 255, 0.2);
+      background: #0b1322;
+      color: #f8fafc;
     }
     .hidden-section { display: none; }
   </style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
 
-  <!-- Top Utility Bar -->
-  <div class="bg-[#040e1f] border-b border-blue-500/20 text-xs text-blue-200">
-    <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap justify-between items-center gap-2">
-      <div class="flex items-center gap-2">
-        <span class="inline-block w-2 h-2 rounded-full bg-amber-400"></span>
-        <span id="announcement-bar">Promo Spesial Keberangkatan Awal Tahun! Daftar sekarang dan dapatkan bimbingan penuh.</span>
-      </div>
-      <div class="text-blue-300/90">BSR Umroh & Travel • Kantor Pusat Purwakarta</div>
-    </div>
-  </div>
-
-  <!-- Navbar -->
-  <nav class="sticky top-0 z-50 bg-[#071937]/95 backdrop-blur-md border-b border-blue-400/20 shadow-xl">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center gap-4">
-      <!-- Brand + Logo -->
-      <div class="flex items-center gap-3 cursor-pointer" onclick="showSection('home')">
-        <div id="brand-logo-wrap" class="w-11 h-11 rounded-xl overflow-hidden border border-amber-400/50 bg-gradient-to-br from-blue-600 to-blue-900 flex items-center justify-center shrink-0 shadow-lg">
-          <img id="brand-logo-img" src="" alt="Logo BSR" class="hidden w-full h-full object-cover" />
-          <svg id="brand-logo-svg" viewBox="0 0 120 120" class="w-10 h-10" aria-hidden="true">
-            <rect x="4" y="4" width="112" height="112" rx="22" fill="#0c54dc"/>
-            <path d="M60 22 L92 54 L60 96 L28 54 Z" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
-            <rect x="25" y="34" width="8" height="24" rx="2" fill="#ffffff"/>
-            <rect x="87" y="34" width="8" height="24" rx="2" fill="#ffffff"/>
-            <path d="M44 48 L56 48 L56 76 L44 76 Z M64 48 L76 48 L76 76 L64 76 Z" fill="#ffffff"/>
-            <path d="M22 72 Q60 54 98 66" fill="none" stroke="#e5b14a" stroke-width="5" stroke-linecap="round"/>
+  <!-- Navbar Biru Penuh (Meniru Mockup Laptop) -->
+  <header class="sticky top-0 z-50 bg-gradient-to-r from-[#0d47a1] via-[#1565c0] to-[#0f52ba] border-b border-blue-300/20 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+      <!-- Logo BSR Tour & Travel (Ikon Berlian Menara + Teks BSR & Lengkungan Emas) -->
+      <div class="flex items-center gap-3 cursor-pointer shrink-0" onclick="showSection('home')">
+        <img id="brand-logo-img" src="" alt="Logo BSR Tour & Travel" class="hidden h-11 w-auto rounded-lg object-contain" />
+        <div id="brand-logo-svg" class="flex items-center gap-2.5">
+          <svg viewBox="0 0 110 110" class="h-11 w-11 shrink-0" aria-hidden="true">
+            <rect x="28" y="34" width="6" height="24" rx="1.5" fill="#ffffff"/>
+            <path d="M27 34 L31 24 L35 34 Z" fill="#ffffff"/>
+            <rect x="76" y="34" width="6" height="24" rx="1.5" fill="#ffffff"/>
+            <path d="M75 34 L79 24 L83 34 Z" fill="#ffffff"/>
+            <polygon points="55,18 93,56 55,94 17,56" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linejoin="round"/>
+            <line x1="42" y1="36" x2="42" y2="76" stroke="#ffffff" stroke-width="5"/>
+            <line x1="55" y1="28" x2="55" y2="84" stroke="#ffffff" stroke-width="5"/>
+            <line x1="68" y1="36" x2="68" y2="76" stroke="#ffffff" stroke-width="5"/>
           </svg>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span id="nav-travel-name" class="font-bold text-base sm:text-lg tracking-tight text-white">BSR</span>
-            <span class="hidden sm:inline-block text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">Tour & Travel</span>
+          <div class="leading-none">
+            <div class="relative inline-block font-black text-2xl sm:text-[26px] tracking-tight text-white">
+              BSR
+              <svg viewBox="0 0 120 34" class="pointer-events-none absolute -top-1 -left-1 w-[115%] h-[120%]" aria-hidden="true">
+                <path d="M24 4 C42 26, 86 28, 112 16" fill="none" stroke="#e0a938" stroke-width="4.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="text-[9px] font-bold tracking-[0.26em] text-white/95 uppercase mt-0.5">TOUR &amp; TRAVEL</div>
           </div>
-          <p class="text-[11px] text-blue-200/80 leading-none mt-0.5">Kantor Pusat Purwakarta</p>
         </div>
       </div>
 
-      <!-- Desktop Nav -->
-      <div class="hidden lg:flex items-center gap-6 text-sm text-blue-100">
+      <!-- Menu Navigasi Tengah (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-5 text-[13px] font-medium text-white/95">
         <button onclick="showSection('home')" class="hover:text-amber-300 transition">Paket Umroh</button>
         <button onclick="showSection('register-jamaah')" class="hover:text-amber-300 transition">Pendaftaran</button>
-        <button onclick="showSection('dashboard')" class="hover:text-amber-300 transition">Affiliate & Dashboard</button>
-        <button id="btn-admin-nav-desktop" onclick="showSection('admin')" class="hidden px-3 py-1.5 rounded-lg bg-amber-400/15 text-amber-300 border border-amber-400/40 hover:bg-amber-400/25 font-semibold transition">
-          <i class="fa-solid fa-shield-halved mr-1"></i>Admin Panel
+        <button onclick="showSection('dashboard')" class="hover:text-amber-300 transition">Affiliate</button>
+        <button onclick="scrollToPackages()" class="hover:text-amber-300 transition">Testimoni</button>
+        <button onclick="showSection('dashboard')" class="hover:text-amber-300 transition">Dashboard</button>
+        <button id="btn-admin-nav-desktop" onclick="showSection('admin')" class="px-3.5 py-1.5 rounded-md border border-white/60 bg-white/10 hover:bg-white/20 text-white font-semibold transition">
+          Admin Panel
         </button>
-      </div>
+      </nav>
 
-      <!-- Auth / Mobile Trigger -->
-      <div class="flex items-center gap-2">
+      <!-- Tombol Masuk / Daftar -->
+      <div class="flex items-center gap-2 shrink-0">
         <div id="nav-guest-buttons">
-          <button onclick="showSection('auth')" class="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-[#071937] font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-md transition">
+          <button onclick="showSection('auth')" class="bg-[#f5b400] hover:bg-[#ffca28] text-[#0b1b33] font-bold text-xs sm:text-[13px] px-3.5 py-2 rounded-md shadow transition">
             Masuk / Daftar
           </button>
         </div>
         <div id="nav-user-buttons" class="hidden items-center gap-2">
-          <button onclick="showSection('dashboard')" class="bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition">Dashboard</button>
-          <button id="btn-admin-nav-mobile" onclick="showSection('admin')" class="hidden bg-amber-400 text-[#071937] text-xs sm:text-sm font-bold px-3 py-2 rounded-xl transition">Admin</button>
-          <button onclick="logout()" title="Keluar" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-blue-100">
+          <button onclick="showSection('dashboard')" class="bg-white/15 hover:bg-white/25 text-white text-xs sm:text-[13px] font-semibold px-3 py-1.5 rounded-md transition">Dashboard</button>
+          <button id="btn-admin-nav-mobile" onclick="showSection('admin')" class="hidden bg-[#f5b400] text-[#0b1b33] text-xs sm:text-[13px] font-bold px-3 py-1.5 rounded-md transition">Admin</button>
+          <button onclick="logout()" title="Keluar" class="p-2 rounded-md bg-white/10 hover:bg-white/20 text-white">
             <i class="fa-solid fa-right-from-bracket"></i>
           </button>
         </div>
-        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-white/10 text-white">
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-md bg-white/15 text-white">
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
     </div>
 
     <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-blue-400/20 bg-[#06152f] px-4 py-3 space-y-2 text-sm">
-      <button onclick="showSection('home'); toggleMobileMenu();" class="block w-full text-left py-1.5 text-blue-100">Paket Umroh</button>
-      <button onclick="showSection('register-jamaah'); toggleMobileMenu();" class="block w-full text-left py-1.5 text-blue-100">Pendaftaran</button>
-      <button onclick="showSection('dashboard'); toggleMobileMenu();" class="block w-full text-left py-1.5 text-blue-100">Dashboard Affiliate</button>
-      <button id="btn-admin-drawer" onclick="showSection('admin'); toggleMobileMenu();" class="hidden block w-full text-left py-1.5 text-amber-300 font-semibold">Admin Panel</button>
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#0a357a] border-t border-white/15 px-4 py-3 space-y-2 text-sm">
+      <button onclick="showSection('home'); toggleMobileMenu();" class="block w-full text-left py-1.5">Paket Umroh</button>
+      <button onclick="showSection('register-jamaah'); toggleMobileMenu();" class="block w-full text-left py-1.5">Pendaftaran</button>
+      <button onclick="showSection('dashboard'); toggleMobileMenu();" class="block w-full text-left py-1.5">Dashboard Affiliate</button>
+      <button onclick="showSection('admin'); toggleMobileMenu();" class="block w-full text-left py-1.5 text-amber-300 font-semibold">Admin Panel</button>
     </div>
-  </nav>
+  </header>
 
-  <!-- SECTION: HOME (Laptop Hero + Tablet/Mobile Quick Cards) -->
+  <!-- SECTION: HOME (100% Meniru Komposisi Mockup Kiri) -->
   <section id="sec-home" class="flex-1">
-    <div class="max-w-7xl mx-auto px-4 pt-6 pb-12 space-y-8">
-
-      <!-- Hero Banner -->
-      <div id="hero-bg" class="relative overflow-hidden rounded-3xl border border-blue-400/25 shadow-2xl bg-cover bg-center" style="background-image: linear-gradient(95deg, rgba(5,18,43,0.94) 0%, rgba(9,45,112,0.82) 55%, rgba(5,18,43,0.68) 100%), url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1600&q=80');">
-        <div class="grid lg:grid-cols-12 gap-6 p-6 sm:p-10 lg:p-14 items-center">
-          <div class="lg:col-span-7 space-y-5">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-300/30 text-blue-100 text-xs font-medium">
-              <i class="fa-solid fa-location-dot text-amber-400"></i>
-              <span id="hero-office">Kantor Pusat: Purwakarta, Jawa Barat</span>
-            </div>
-            <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
-              Pendaftaran Umroh &amp; Sistem Affiliate BSR Umroh
-            </h1>
-            <p id="hero-tagline" class="text-blue-100/90 text-sm sm:text-base lg:text-lg max-w-2xl">
-              Bagikan link referral Anda, pantau proses jamaah secara real-time, dan raih komisi setelah keberangkatan.
-            </p>
-            <div class="flex flex-wrap gap-3 pt-1">
-              <button onclick="showSection('register-jamaah')" class="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-[#071937] font-bold px-6 py-3.5 rounded-xl shadow-lg transition">
-                Daftar Umroh Sekarang
-              </button>
-              <a id="hero-wa-btn" href="#" target="_blank" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-6 py-3.5 rounded-xl backdrop-blur flex items-center gap-2 transition">
-                <i class="fa-brands fa-whatsapp text-emerald-400 text-xl"></i> Hubungi Kami (WhatsApp)
-              </a>
-            </div>
-          </div>
-
-          <!-- Quick Affiliate & Admin Preview Card (Mirip panel kanan di mockup) -->
-          <div class="lg:col-span-5">
-            <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xl">
-              <div class="flex items-center justify-between border-b border-blue-400/20 pb-3">
-                <div class="flex items-center gap-2.5">
-                  <span class="w-9 h-9 rounded-xl bg-blue-600/40 border border-blue-300/30 flex items-center justify-center text-amber-300">
-                    <i class="fa-solid fa-link"></i>
-                  </span>
-                  <div>
-                    <p class="text-sm font-bold text-white">Sistem Affiliate BSR</p>
-                    <p class="text-xs text-blue-200/80">Komisi cair setelah keberangkatan</p>
-                  </div>
-                </div>
-                <span class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Aktif</span>
-              </div>
-
-              <div class="grid grid-cols-2 gap-3 text-left">
-                <div class="bg-[#06142c]/80 rounded-xl p-3.5 border border-blue-400/15">
-                  <p class="text-[11px] text-blue-300">Format Link</p>
-                  <p class="text-xs sm:text-sm font-mono font-semibold text-amber-300 mt-1 truncate">?ref=KODEBSR</p>
-                </div>
-                <div class="bg-[#06142c]/80 rounded-xl p-3.5 border border-blue-400/15">
-                  <p class="text-[11px] text-blue-300">Monitoring</p>
-                  <p class="text-xs sm:text-sm font-semibold text-white mt-1">DP → Visa → Berangkat</p>
-                </div>
-              </div>
-
-              <button onclick="showSection('auth')" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition">
-                Buka Dashboard / Daftar Affiliator
-              </button>
-            </div>
+    <!-- Hero Banner Full-Bleed Ka'bah -->
+    <div id="hero-bg" class="relative bg-cover bg-center border-b border-white/10" style="background-image: linear-gradient(90deg, rgba(10,20,38,0.88) 0%, rgba(10,20,38,0.62) 52%, rgba(10,20,38,0.28) 100%), url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1800&q=80');">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20 space-y-7">
+        <div class="max-w-2xl space-y-3">
+          <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight text-white leading-[1.12]">
+            Pendaftaran Umroh &amp;<br />Sistem Affiliate BSR Umroh
+          </h1>
+          <p id="hero-tagline" class="text-sm sm:text-base text-slate-200/95 leading-relaxed">
+            <span id="hero-office">Kantor Pusat Purwakarta</span> &bull; Bagikan Link, Raih Komisi Berkah Keberangkatan
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button onclick="showSection('register-jamaah')" class="bg-[#f5b400] hover:bg-[#ffca28] text-[#0b1b33] font-bold text-sm px-5 py-3 rounded-md shadow-md transition">
+              Daftar Umroh Sekarang
+            </button>
+            <a id="hero-wa-btn" href="#" target="_blank" class="bg-slate-900/65 hover:bg-slate-900/85 border border-white/45 text-white font-medium text-sm px-5 py-3 rounded-md backdrop-blur flex items-center gap-2 transition">
+              <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i> Hubungi Kami (WhatsApp)
+            </a>
           </div>
         </div>
+
+        <!-- Strip Horizontal Sistem Affiliate Umroh -->
+        <button onclick="showSection('dashboard')" class="w-full text-left bg-slate-900/70 hover:bg-slate-900/85 backdrop-blur-md border border-amber-400/50 rounded-xl px-5 py-4 flex items-center justify-between gap-4 transition group">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="w-10 h-10 rounded-lg bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0">
+              <i class="fa-solid fa-link text-lg"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="font-bold text-sm sm:text-base text-white">Sistem Affiliate Umroh</div>
+              <div id="announcement-bar" class="text-xs sm:text-[13px] text-slate-200/90 truncate">
+                Bagikan Link ?ref=KODE &bull; Komisi Cair Setelah Keberangkatan &bull; Monitor Proses Jamaah Real-Time
+              </div>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-slate-200 group-hover:translate-x-1 transition shrink-0"></i>
+        </button>
       </div>
+    </div>
 
-      <!-- Paket Umroh Terpercaya -->
-      <div class="space-y-4">
-        <div class="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-bold text-white">Paket Umroh Terpercaya</h2>
-            <p class="text-sm text-blue-200/80">Pilih paket terbaik untuk perjalanan ibadah Anda dan jamaah referral.</p>
-          </div>
-        </div>
-        <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-          <div class="glass-panel rounded-2xl p-6 text-center text-blue-200 col-span-full">Memuat paket umroh...</div>
-        </div>
+    <!-- Paket Umroh Terpercaya (3 Kartu Foto seperti Mockup Kiri) -->
+    <div id="packages-section" class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+      <h2 class="text-lg sm:text-xl font-bold text-white mb-4">Paket Umroh Terpercaya</h2>
+      <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-[#132238] border border-white/10 rounded-xl p-6 text-center text-slate-300 col-span-full">Memuat paket umroh...</div>
       </div>
     </div>
   </section>
 
   <!-- SECTION: FORM PENDAFTARAN JAMAAH -->
   <section id="sec-register-jamaah" class="hidden-section flex-1 max-w-3xl w-full mx-auto px-4 py-10">
-    <div class="glass-panel rounded-3xl p-6 sm:p-8 shadow-2xl">
+    <div class="bg-[#122036] border border-blue-400/25 rounded-2xl p-6 sm:p-8 shadow-2xl">
       <h2 class="text-2xl font-bold text-white mb-1">Formulir Pendaftaran Umroh</h2>
-      <p class="text-sm text-blue-200/80 mb-6">Data pendaftaran otomatis tercatat ke sistem BSR Umroh &amp; Travel serta affiliator terkait.</p>
+      <p class="text-sm text-slate-300 mb-6">Isi data calon jamaah. Jika mendaftar lewat link affiliate, kode referral terisi otomatis.</p>
 
-      <div id="ref-badge" class="hidden bg-blue-500/20 border border-blue-300/40 text-blue-100 px-4 py-2.5 rounded-xl text-sm mb-5">
-        <i class="fa-solid fa-user-check text-amber-300 mr-1.5"></i> Terhubung dengan kode referral: <strong id="ref-code-display" class="text-amber-300"></strong>
+      <div id="ref-badge" class="hidden bg-blue-900/60 border border-amber-400/50 text-amber-200 px-4 py-2.5 rounded-lg text-sm mb-5">
+        <i class="fa-solid fa-user-check mr-1.5"></i> Terhubung dengan kode referral: <strong id="ref-code-display"></strong>
       </div>
 
       <form id="form-jamaah" class="space-y-4">
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-blue-200 mb-1.5">Nama Lengkap Calon Jamaah</label>
-          <input type="text" id="j-name" required class="w-full bg-[#06142c] border border-blue-400/25 rounded-xl px-4 py-2.5 text-white outline-none focus:border-amber-400" />
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Nama Lengkap Calon Jamaah</label>
+          <input type="text" id="j-name" required class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-4 py-2.5 text-white outline-none focus:border-amber-400" />
         </div>
         <div class="grid sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-blue-200 mb-1.5">Nomor WhatsApp</label>
-            <input type="text" id="j-phone" required placeholder="0812..." class="w-full bg-[#06142c] border border-blue-400/25 rounded-xl px-4 py-2.5 text-white outline-none focus:border-amber-400" />
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Nomor WhatsApp</label>
+            <input type="text" id="j-phone" required placeholder="0812..." class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-4 py-2.5 text-white outline-none focus:border-amber-400" />
           </div>
           <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-blue-200 mb-1.5">Email (Opsional)</label>
-            <input type="email" id="j-email" class="w-full bg-[#06142c] border border-blue-400/25 rounded-xl px-4 py-2.5 text-white outline-none focus:border-amber-400" />
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Email (Opsional)</label>
+            <input type="email" id="j-email" class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-4 py-2.5 text-white outline-none focus:border-amber-400" />
           </div>
         </div>
         <div class="grid sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-blue-200 mb-1.5">Paket Umroh</label>
-            <select id="j-package" required class="w-full bg-[#06142c] border border-blue-400/25 rounded-xl px-4 py-2.5 text-white outline-none focus:border-amber-400"></select>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Paket Umroh</label>
+            <select id="j-package" required class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-4 py-2.5 text-white outline-none focus:border-amber-400"></select>
           </div>
           <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-blue-200 mb-1.5">Kode Referral Affiliator</label>
-            <input type="text" id="j-ref" placeholder="Contoh: A1B2C3" class="w-full bg-[#06142c] border border-blue-400/25 rounded-xl px-4 py-2.5 text-white uppercase outline-none focus:border-amber-400" />
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Kode Referral Affiliator</label>
+            <input type="text" id="j-ref" placeholder="Contoh: A1B2C3" class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-4 py-2.5 text-white uppercase outline-none focus:border-amber-400" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-blue-200 mb-1.5">Catatan Tambahan</label>
-          <textarea id="j-notes" rows="2" class="w-full bg-[#06142c] border border-blue-400/25 rounded-xl px-4 py-2.5 text-white outline-none focus:border-amber-400"></textarea>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Catatan Tambahan</label>
+          <textarea id="j-notes" rows="2" class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-4 py-2.5 text-white outline-none focus:border-amber-400"></textarea>
         </div>
-        <button type="submit" class="w-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-[#071937] font-bold py-3.5 rounded-xl shadow-lg transition">
+        <button type="submit" class="w-full bg-[#f5b400] hover:bg-[#ffca28] text-[#0b1b33] font-bold py-3 rounded-lg transition">
           Kirim Pendaftaran
         </button>
       </form>
@@ -233,160 +185,141 @@
 
   <!-- SECTION: AUTH -->
   <section id="sec-auth" class="hidden-section flex-1 max-w-md w-full mx-auto px-4 py-12">
-    <div class="glass-panel rounded-3xl p-7 shadow-2xl">
-      <div class="flex border-b border-blue-400/20 mb-6">
+    <div class="bg-[#122036] border border-blue-400/25 rounded-2xl p-7 shadow-2xl">
+      <div class="flex border-b border-white/15 mb-6">
         <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 pb-2.5 font-bold text-amber-300 border-b-2 border-amber-400">Masuk</button>
-        <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 pb-2.5 font-semibold text-blue-300/70">Daftar Affiliator</button>
+        <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 pb-2.5 font-semibold text-slate-400">Daftar Affiliator</button>
       </div>
 
       <form id="form-login" class="space-y-4">
         <div>
-          <label class="block text-xs font-semibold text-blue-200 mb-1">Email</label>
-          <input type="email" id="login-email" required class="w-full bg-[#06142c] border border-blue-400/25 rounded-xl px-3.5 py-2.5 text-white" />
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Email</label>
+          <input type="email" id="login-email" required class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-white" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-blue-200 mb-1">Password</label>
-          <input type="password" id="login-password" required class="w-full bg-[#06142c] border border-blue-400/25 rounded-xl px-3.5 py-2.5 text-white" />
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Password</label>
+          <input type="password" id="login-password" required class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-white" />
         </div>
-        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-xl transition">Masuk</button>
+        <button type="submit" class="w-full bg-[#1565c0] hover:bg-[#1976d2] text-white font-bold py-3 rounded-lg transition">Masuk</button>
       </form>
 
       <form id="form-register" class="hidden space-y-4">
         <div>
-          <label class="block text-xs font-semibold text-blue-200 mb-1">Nama Lengkap</label>
-          <input type="text" id="reg-name" required class="w-full bg-[#06142c] border border-blue-400/25 rounded-xl px-3.5 py-2.5 text-white" />
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Lengkap</label>
+          <input type="text" id="reg-name" required class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-white" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-blue-200 mb-1">Nomor WhatsApp</label>
-          <input type="text" id="reg-phone" required class="w-full bg-[#06142c] border border-blue-400/25 rounded-xl px-3.5 py-2.5 text-white" />
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Nomor WhatsApp</label>
+          <input type="text" id="reg-phone" required class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-white" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-blue-200 mb-1">Email</label>
-          <input type="email" id="reg-email" required class="w-full bg-[#06142c] border border-blue-400/25 rounded-xl px-3.5 py-2.5 text-white" />
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Email</label>
+          <input type="email" id="reg-email" required class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-white" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-blue-200 mb-1">Password</label>
-          <input type="password" id="reg-password" required minlength="6" class="w-full bg-[#06142c] border border-blue-400/25 rounded-xl px-3.5 py-2.5 text-white" />
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Password</label>
+          <input type="password" id="reg-password" required minlength="6" class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-white" />
         </div>
-        <button type="submit" class="w-full bg-gradient-to-r from-amber-400 to-amber-500 text-[#071937] font-bold py-3 rounded-xl transition">Daftar Akun</button>
+        <button type="submit" class="w-full bg-[#f5b400] hover:bg-[#ffca28] text-[#0b1b33] font-bold py-3 rounded-lg transition">Daftar Akun</button>
       </form>
       <div id="auth-msg" class="mt-4 text-sm text-center font-medium text-amber-300"></div>
     </div>
   </section>
 
-  <!-- SECTION: DASHBOARD AFFILIATOR (Layout Sidebar Tablet/Laptop + Responsive Mobile) -->
-  <section id="sec-dashboard" class="hidden-section flex-1 max-w-7xl w-full mx-auto px-4 py-8">
-    <div class="grid lg:grid-cols-12 gap-6">
-      <aside class="lg:col-span-3 glass-panel rounded-2xl p-4 h-fit space-y-1.5">
-        <p class="text-[11px] uppercase tracking-wider text-blue-300 px-3 pb-2">Navigasi Akun</p>
-        <button onclick="showSection('dashboard')" class="w-full text-left px-3 py-2.5 rounded-xl bg-blue-600/30 text-white font-semibold text-sm flex items-center gap-2.5">
-          <i class="fa-solid fa-chart-line text-amber-300"></i> Dashboard Affiliate
-        </button>
-        <button onclick="showSection('register-jamaah')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/5 text-blue-100 text-sm flex items-center gap-2.5">
-          <i class="fa-solid fa-user-plus text-blue-300"></i> Input Jamaah
-        </button>
-        <button id="btn-admin-sidebar" onclick="showSection('admin')" class="hidden w-full text-left px-3 py-2.5 rounded-xl hover:bg-amber-400/15 text-amber-300 font-semibold text-sm flex items-center gap-2.5">
-          <i class="fa-solid fa-sliders"></i> Admin Panel
-        </button>
-      </aside>
+  <!-- SECTION: DASHBOARD AFFILIATOR -->
+  <section id="sec-dashboard" class="hidden-section flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-6">
+    <div class="bg-[#122036] border border-white/15 rounded-2xl p-5 flex flex-wrap justify-between items-center gap-4">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Dashboard Affiliator &amp; Monitoring</h2>
+        <p class="text-sm text-slate-300">Akun: <span id="dash-user-name" class="font-semibold text-amber-300">Silakan masuk</span></p>
+      </div>
+      <div class="flex items-center gap-2 bg-[#0b1322] border border-white/15 rounded-lg px-3 py-2">
+        <input id="dash-ref-link" readonly value="Masuk untuk melihat link" class="bg-transparent font-mono text-xs text-slate-200 w-44 sm:w-64 outline-none" />
+        <button onclick="copyRefLink()" class="bg-[#f5b400] text-[#0b1b33] font-bold text-xs px-3 py-1.5 rounded-md">Salin Link</button>
+      </div>
+    </div>
 
-      <div class="lg:col-span-9 space-y-6">
-        <div class="glass-panel rounded-2xl p-5 flex flex-wrap justify-between items-center gap-4">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-bold text-white">Dashboard Affiliator &amp; Monitoring</h2>
-            <p class="text-sm text-blue-200">Selamat datang, <span id="dash-user-name" class="font-semibold text-amber-300">Silakan masuk</span></p>
-          </div>
-          <div class="flex items-center gap-2 bg-[#06142c] border border-blue-400/25 rounded-xl px-3 py-2">
-            <input id="dash-ref-link" readonly value="Masuk untuk melihat link" class="bg-transparent font-mono text-xs text-blue-100 w-44 sm:w-60 outline-none" />
-            <button onclick="copyRefLink()" class="bg-amber-400 text-[#071937] font-bold text-xs px-3 py-1.5 rounded-lg">Salin Link</button>
-          </div>
-        </div>
+    <div class="grid sm:grid-cols-3 gap-4">
+      <div class="bg-[#122036] border border-white/15 rounded-2xl p-5">
+        <p class="text-xs text-slate-400">Total Pendaftar</p>
+        <h3 id="stat-total-jamaah" class="text-3xl font-extrabold text-white mt-1">0</h3>
+      </div>
+      <div class="bg-[#122036] border border-white/15 rounded-2xl p-5">
+        <p class="text-xs text-slate-400">Sudah Berangkat</p>
+        <h3 id="stat-departed" class="text-3xl font-extrabold text-sky-400 mt-1">0</h3>
+      </div>
+      <div class="bg-gradient-to-r from-[#0d47a1] to-[#1565c0] border border-amber-400/40 rounded-2xl p-5">
+        <p class="text-xs text-blue-100">Komisi Cair (Berangkat)</p>
+        <h3 id="stat-commission" class="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-1">Rp 0</h3>
+      </div>
+    </div>
 
-        <div class="grid sm:grid-cols-3 gap-4">
-          <div class="glass-panel rounded-2xl p-5">
-            <p class="text-xs text-blue-300">Total Pendaftar</p>
-            <h3 id="stat-total-jamaah" class="text-3xl font-extrabold text-white mt-1">0</h3>
-          </div>
-          <div class="glass-panel rounded-2xl p-5">
-            <p class="text-xs text-blue-300">Sudah Berangkat</p>
-            <h3 id="stat-departed" class="text-3xl font-extrabold text-sky-400 mt-1">0</h3>
-          </div>
-          <div class="rounded-2xl p-5 bg-gradient-to-br from-blue-600 to-blue-900 border border-amber-400/40">
-            <p class="text-xs text-blue-100">Komisi Cair (Berangkat)</p>
-            <h3 id="stat-commission" class="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-1">Rp 0</h3>
-          </div>
-        </div>
-
-        <div class="glass-panel rounded-2xl overflow-hidden">
-          <div class="px-5 py-4 border-b border-blue-400/20 font-bold text-white">Monitoring Pendaftaran Jamaah</div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left">
-              <thead class="bg-[#06142c] text-blue-200 text-xs uppercase">
-                <tr>
-                  <th class="p-3.5">Jamaah</th>
-                  <th class="p-3.5">No. WA</th>
-                  <th class="p-3.5">Paket</th>
-                  <th class="p-3.5">Status</th>
-                  <th class="p-3.5">Komisi</th>
-                </tr>
-              </thead>
-              <tbody id="affiliator-table-body" class="divide-y divide-blue-400/15"></tbody>
-            </table>
-          </div>
-        </div>
+    <div class="bg-[#122036] border border-white/15 rounded-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-white/10 font-bold text-white">Monitoring Pendaftaran Jamaah</div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-[#0b1322] text-slate-300 text-xs uppercase">
+            <tr>
+              <th class="p-3.5">Jamaah</th>
+              <th class="p-3.5">No. WA</th>
+              <th class="p-3.5">Paket</th>
+              <th class="p-3.5">Status</th>
+              <th class="p-3.5">Komisi</th>
+            </tr>
+          </thead>
+          <tbody id="affiliator-table-body" class="divide-y divide-white/10"></tbody>
+        </table>
       </div>
     </div>
   </section>
 
   <!-- SECTION: ADMIN PANEL -->
   <section id="sec-admin" class="hidden-section flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-6">
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <h2 class="text-2xl font-bold text-white"><i class="fa-solid fa-shield-halved text-amber-400 mr-2"></i>Web Admin Panel — BSR Umroh</h2>
-    </div>
+    <h2 class="text-2xl font-bold text-white"><i class="fa-solid fa-shield-halved text-amber-400 mr-2"></i>Web Admin Panel — BSR Umroh</h2>
 
-    <div class="glass-panel rounded-2xl p-6">
+    <div class="bg-[#122036] border border-white/15 rounded-2xl p-6">
       <h3 class="font-bold text-lg text-amber-300 mb-4">Pengaturan Tampilan, Logo, Info &amp; Link WhatsApp</h3>
       <form id="form-settings" class="grid md:grid-cols-2 gap-4">
         <div>
-          <label class="block text-xs font-semibold text-blue-200 mb-1">Nama Travel</label>
-          <input type="text" id="set-name" class="w-full bg-[#06142c] border border-blue-400/25 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Travel</label>
+          <input type="text" id="set-name" class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-blue-200 mb-1">Nomor WhatsApp Admin (628...)</label>
-          <input type="text" id="set-wa" class="w-full bg-[#06142c] border border-blue-400/25 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Nomor WhatsApp Admin (628...)</label>
+          <input type="text" id="set-wa" class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-blue-200 mb-1">Tagline Utama</label>
-          <input type="text" id="set-tagline" class="w-full bg-[#06142c] border border-blue-400/25 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Tagline / Teks Strip Affiliate</label>
+          <input type="text" id="set-tagline" class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-blue-200 mb-1">Alamat Kantor</label>
-          <input type="text" id="set-address" class="w-full bg-[#06142c] border border-blue-400/25 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Alamat Kantor</label>
+          <input type="text" id="set-address" class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white" />
         </div>
         <div class="md:col-span-2">
-          <label class="block text-xs font-semibold text-blue-200 mb-1">Teks Pengumuman Atas</label>
-          <input type="text" id="set-announcement" class="w-full bg-[#06142c] border border-blue-400/25 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Teks Info Strip Affiliate</label>
+          <input type="text" id="set-announcement" class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-blue-200 mb-1">URL Gambar Logo BSR (Opsional, kosongkan untuk SVG bawaan)</label>
-          <input type="text" id="set-logo" placeholder="https://.../logo-bsr.png" class="w-full bg-[#06142c] border border-blue-400/25 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+          <label class="block text-xs font-semibold text-slate-300 mb-1">URL Gambar Logo BSR (Opsional)</label>
+          <input type="text" id="set-logo" placeholder="https://.../logo-bsr.png" class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-blue-200 mb-1">URL Gambar Background Hero</label>
-          <input type="text" id="set-hero" class="w-full bg-[#06142c] border border-blue-400/25 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+          <label class="block text-xs font-semibold text-slate-300 mb-1">URL Gambar Background Hero</label>
+          <input type="text" id="set-hero" class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white" />
         </div>
         <div class="md:col-span-2 flex items-center gap-3">
-          <button type="submit" class="bg-gradient-to-r from-amber-400 to-amber-500 text-[#071937] font-bold px-6 py-2.5 rounded-xl text-sm">Simpan Pengaturan</button>
+          <button type="submit" class="bg-[#f5b400] text-[#0b1b33] font-bold px-6 py-2.5 rounded-lg text-sm">Simpan Pengaturan</button>
           <span id="settings-msg" class="text-sm font-medium text-emerald-300"></span>
         </div>
       </form>
     </div>
 
-    <div class="glass-panel rounded-2xl overflow-hidden">
-      <div class="px-5 py-4 border-b border-blue-400/20 font-bold text-white">Kelola Pendaftaran Jamaah &amp; Status Komisi</div>
+    <div class="bg-[#122036] border border-white/15 rounded-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-white/10 font-bold text-white">Kelola Pendaftaran Jamaah &amp; Status Komisi</div>
       <div class="overflow-x-auto">
         <table class="w-full text-sm text-left">
-          <thead class="bg-[#06142c] text-blue-200 text-xs uppercase">
+          <thead class="bg-[#0b1322] text-slate-300 text-xs uppercase">
             <tr>
               <th class="p-3.5">Jamaah</th>
               <th class="p-3.5">Paket</th>
@@ -396,23 +329,17 @@
               <th class="p-3.5">Aksi</th>
             </tr>
           </thead>
-          <tbody id="admin-reg-table" class="divide-y divide-blue-400/15"></tbody>
+          <tbody id="admin-reg-table" class="divide-y divide-white/10"></tbody>
         </table>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="bg-[#040e1f] border-t border-blue-400/20 text-blue-200 py-8 text-center text-sm">
-    <p id="footer-travel-name" class="font-bold text-white text-base">BSR Umroh dan Travel</p>
-    <p id="footer-address" class="text-blue-300/80 mt-0.5">Kantor Pusat: Purwakarta, Jawa Barat</p>
-    <p class="text-xs text-blue-400/70 mt-3">&copy; 2026 BSR Umroh dan Travel. All rights reserved.</p>
+  <footer class="bg-[#070d18] border-t border-white/10 text-slate-300 py-7 text-center text-sm">
+    <p id="footer-travel-name" class="font-bold text-white">BSR Umroh dan Travel</p>
+    <p id="footer-address" class="text-slate-400 text-xs mt-0.5">Kantor Pusat: Purwakarta, Jawa Barat</p>
   </footer>
-
-  <!-- Floating WhatsApp -->
-  <a id="floating-wa" href="#" target="_blank" aria-label="Chat WhatsApp" class="fixed bottom-5 right-5 bg-emerald-500 hover:bg-emerald-400 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-3xl z-50 transition">
-    <i class="fa-brands fa-whatsapp"></i>
-  </a>
 
   <script>
     const SUPABASE_URL = "https://ijipnnhgbzwatdzbdlek.supabase.co";
@@ -423,10 +350,21 @@
     let currentProfile = null;
     let packagesList = [];
 
+    const fallbackPhotos = [
+      "https://images.unsplash.com/photo-1565552646864-645826960e8d?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=900&q=80"
+    ];
+
     const formatRupiah = (num) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num || 0);
 
     function toggleMobileMenu() {
       document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function scrollToPackages() {
+      showSection('home');
+      setTimeout(() => document.getElementById('packages-section')?.scrollIntoView({ behavior: 'smooth' }), 60);
     }
 
     function showSection(name) {
@@ -443,8 +381,8 @@
       const isLogin = tab === 'login';
       document.getElementById('form-login').classList.toggle('hidden', !isLogin);
       document.getElementById('form-register').classList.toggle('hidden', isLogin);
-      document.getElementById('tab-login').className = isLogin ? 'flex-1 pb-2.5 font-bold text-amber-300 border-b-2 border-amber-400' : 'flex-1 pb-2.5 font-semibold text-blue-300/70';
-      document.getElementById('tab-register').className = !isLogin ? 'flex-1 pb-2.5 font-bold text-amber-300 border-b-2 border-amber-400' : 'flex-1 pb-2.5 font-semibold text-blue-300/70';
+      document.getElementById('tab-login').className = isLogin ? 'flex-1 pb-2.5 font-bold text-amber-300 border-b-2 border-amber-400' : 'flex-1 pb-2.5 font-semibold text-slate-400';
+      document.getElementById('tab-register').className = !isLogin ? 'flex-1 pb-2.5 font-bold text-amber-300 border-b-2 border-amber-400' : 'flex-1 pb-2.5 font-semibold text-slate-400';
     }
 
     function applyLogo(url) {
@@ -462,26 +400,24 @@
 
     async function loadSettings() {
       const { data } = await sb.from('site_settings').select('*').eq('id', 1).single();
-      if (!data) return;
-      document.getElementById('nav-travel-name').textContent = data.travel_name || 'BSR';
-      document.getElementById('hero-tagline').textContent = data.tagline || '';
-      document.getElementById('hero-office').textContent = data.office_address || 'Kantor Pusat: Purwakarta, Jawa Barat';
-      document.getElementById('footer-travel-name').textContent = data.travel_name || 'BSR Umroh dan Travel';
-      document.getElementById('footer-address').textContent = data.office_address || 'Kantor Pusat: Purwakarta, Jawa Barat';
-      document.getElementById('announcement-bar').textContent = data.announcement_text || '';
-      if (data.hero_image_url) {
-        document.getElementById('hero-bg').style.backgroundImage = `linear-gradient(95deg, rgba(5,18,43,0.94) 0%, rgba(9,45,112,0.82) 55%, rgba(5,18,43,0.68) 100%), url('${data.hero_image_url}')`;
-      }
-      const waUrl = `https://wa.me/${data.whatsapp_number || '6281234567890'}?text=${encodeURIComponent('Assalamualaikum, saya ingin bertanya tentang paket Umroh di ' + (data.travel_name || 'BSR Umroh dan Travel'))}`;
-      document.getElementById('hero-wa-btn').href = waUrl;
-      document.getElementById('floating-wa').href = waUrl;
+      if (data) {
+        document.getElementById('hero-office').textContent = data.office_address || 'Kantor Pusat Purwakarta';
+        document.getElementById('footer-travel-name').textContent = data.travel_name || 'BSR Umroh dan Travel';
+        document.getElementById('footer-address').textContent = data.office_address || 'Kantor Pusat: Purwakarta, Jawa Barat';
+        if (data.announcement_text) document.getElementById('announcement-bar').textContent = data.announcement_text;
+        if (data.hero_image_url) {
+          document.getElementById('hero-bg').style.backgroundImage = `linear-gradient(90deg, rgba(10,20,38,0.88) 0%, rgba(10,20,38,0.62) 52%, rgba(10,20,38,0.28) 100%), url('${data.hero_image_url}')`;
+        }
+        const waUrl = `https://wa.me/${data.whatsapp_number || '6281234567890'}?text=${encodeURIComponent('Assalamualaikum, saya ingin bertanya tentang paket Umroh di ' + (data.travel_name || 'BSR Umroh dan Travel'))}`;
+        document.getElementById('hero-wa-btn').href = waUrl;
 
-      document.getElementById('set-name').value = data.travel_name || '';
-      document.getElementById('set-wa').value = data.whatsapp_number || '';
-      document.getElementById('set-tagline').value = data.tagline || '';
-      document.getElementById('set-address').value = data.office_address || '';
-      document.getElementById('set-announcement').value = data.announcement_text || '';
-      document.getElementById('set-hero').value = data.hero_image_url || '';
+        document.getElementById('set-name').value = data.travel_name || '';
+        document.getElementById('set-wa').value = data.whatsapp_number || '';
+        document.getElementById('set-tagline').value = data.tagline || '';
+        document.getElementById('set-address').value = data.office_address || '';
+        document.getElementById('set-announcement').value = data.announcement_text || '';
+        document.getElementById('set-hero').value = data.hero_image_url || '';
+      }
       const savedLogo = localStorage.getItem('bsr_logo_url') || '';
       document.getElementById('set-logo').value = savedLogo;
       applyLogo(savedLogo);
@@ -495,23 +431,17 @@
       grid.innerHTML = '';
       select.innerHTML = '';
 
-      packagesList.forEach(pkg => {
+      packagesList.forEach((pkg, idx) => {
+        const photo = fallbackPhotos[idx % fallbackPhotos.length];
         grid.innerHTML += `
-          <div class="glass-panel rounded-2xl overflow-hidden flex flex-col hover:border-amber-400/50 transition">
-            <div class="p-5 bg-gradient-to-r from-blue-700/70 to-blue-900/70 border-b border-blue-400/20">
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400 text-[#071937]">${pkg.duration}</span>
-              <h3 class="text-lg font-bold text-white mt-2">${pkg.name}</h3>
-              <p class="text-2xl font-extrabold text-amber-300 mt-1">${formatRupiah(pkg.price)}</p>
-            </div>
-            <div class="p-5 flex-1 flex flex-col justify-between gap-4 text-sm">
-              <div class="space-y-1.5 text-blue-100/90">
-                <p><i class="fa-solid fa-hotel text-amber-300 w-5"></i> Makkah: ${pkg.hotel_makkah || '-'}</p>
-                <p><i class="fa-solid fa-hotel text-amber-300 w-5"></i> Madinah: ${pkg.hotel_madinah || '-'}</p>
-                <p class="text-xs text-blue-200/75 pt-1">${pkg.description || ''}</p>
-              </div>
-              <button onclick="selectPackageAndRegister('${pkg.id}')" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold transition">
-                Daftar Paket Ini
-              </button>
+          <div onclick="selectPackageAndRegister('${pkg.id}')" class="group relative h-32 sm:h-36 rounded-xl overflow-hidden border border-white/15 cursor-pointer shadow-lg">
+            <img src="${photo}" alt="${pkg.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0a1628]/90 via-[#0a1628]/60 to-transparent p-4 flex flex-col justify-end">
+              <h3 class="text-white font-bold text-base sm:text-lg leading-tight">${pkg.name}</h3>
+              <p class="text-slate-200 text-xs mt-1 flex items-center gap-1.5">
+                <i class="fa-solid fa-mosque text-amber-300"></i>
+                <span>${pkg.duration} &bull; ${formatRupiah(pkg.price)}</span>
+              </p>
             </div>
           </div>`;
         select.innerHTML += `<option value="${pkg.id}">${pkg.name} (${formatRupiah(pkg.price)})</option>`;
@@ -562,17 +492,15 @@
     async function checkAuth() {
       const { data: { session } } = await sb.auth.getSession();
       currentUser = session?.user || null;
-      const isAdmin = currentUser ? (await sb.from('profiles').select('*').eq('id', currentUser.id).single()).data : null;
-      currentProfile = isAdmin;
+      const profile = currentUser ? (await sb.from('profiles').select('*').eq('id', currentUser.id).single()).data : null;
+      currentProfile = profile;
 
       document.getElementById('nav-guest-buttons').classList.toggle('hidden', !!currentUser);
       document.getElementById('nav-user-buttons').classList.toggle('hidden', !currentUser);
       document.getElementById('nav-user-buttons').classList.toggle('flex', !!currentUser);
 
       const adminFlag = currentProfile?.role === 'admin';
-      ['btn-admin-nav-desktop', 'btn-admin-nav-mobile', 'btn-admin-drawer', 'btn-admin-sidebar'].forEach(id => {
-        document.getElementById(id).classList.toggle('hidden', !adminFlag);
-      });
+      document.getElementById('btn-admin-nav-mobile').classList.toggle('hidden', !adminFlag);
     }
 
     document.getElementById('form-login').addEventListener('submit', async (e) => {
@@ -604,7 +532,7 @@
 
     async function loadAffiliatorDashboard() {
       if (!currentProfile) {
-        document.getElementById('affiliator-table-body').innerHTML = '<tr><td colspan="5" class="p-6 text-center text-blue-200">Silakan <button onclick="showSection(\'auth\')" class="underline text-amber-300 font-semibold">masuk</button> untuk melihat data affiliate Anda.</td></tr>';
+        document.getElementById('affiliator-table-body').innerHTML = '<tr><td colspan="5" class="p-6 text-center text-slate-300">Silakan <button onclick="showSection(\'auth\')" class="underline text-amber-300 font-semibold">masuk</button> untuk melihat data affiliate Anda.</td></tr>';
         return;
       }
       document.getElementById('dash-user-name').textContent = currentProfile.full_name;
@@ -613,17 +541,16 @@
       const { data: regs } = await sb.from('registrations').select('*, packages(name)').eq('affiliator_id', currentProfile.id).order('created_at', { ascending: false });
       const list = regs || [];
       let totalComm = 0, departed = 0;
-      const tbody = document.getElementById('affiliator-table-body');
-      tbody.innerHTML = list.map(r => {
+      document.getElementById('affiliator-table-body').innerHTML = list.map(r => {
         if (r.status === 'Berangkat') { departed++; totalComm += Number(r.commission_amount || 0); }
         return `<tr>
           <td class="p-3.5 font-semibold text-white">${r.jamaah_name}</td>
-          <td class="p-3.5 text-blue-100">${r.phone}</td>
-          <td class="p-3.5 text-blue-100">${r.packages?.name || '-'}</td>
+          <td class="p-3.5 text-slate-200">${r.phone}</td>
+          <td class="p-3.5 text-slate-200">${r.packages?.name || '-'}</td>
           <td class="p-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${r.status === 'Berangkat' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-400/20 text-amber-300'}">${r.status}</span></td>
           <td class="p-3.5 font-semibold text-amber-300">${r.status === 'Berangkat' ? formatRupiah(r.commission_amount) : 'Menunggu Berangkat'}</td>
         </tr>`;
-      }).join('') || '<tr><td colspan="5" class="p-6 text-center text-blue-300">Belum ada jamaah referral.</td></tr>';
+      }).join('') || '<tr><td colspan="5" class="p-6 text-center text-slate-400">Belum ada jamaah referral.</td></tr>';
 
       document.getElementById('stat-total-jamaah').textContent = list.length;
       document.getElementById('stat-departed').textContent = departed;
@@ -660,17 +587,17 @@
       const { data: regs } = await sb.from('registrations').select('*, packages(name), profiles(full_name)').order('created_at', { ascending: false });
       document.getElementById('admin-reg-table').innerHTML = (regs || []).map(r => `
         <tr>
-          <td class="p-3.5"><div class="font-bold text-white">${r.jamaah_name}</div><div class="text-xs text-blue-300">${r.phone}</div></td>
-          <td class="p-3.5 text-blue-100">${r.packages?.name || '-'}</td>
-          <td class="p-3.5 text-blue-100">${r.profiles?.full_name || 'Tanpa Affiliate'}</td>
+          <td class="p-3.5"><div class="font-bold text-white">${r.jamaah_name}</div><div class="text-xs text-slate-400">${r.phone}</div></td>
+          <td class="p-3.5 text-slate-200">${r.packages?.name || '-'}</td>
+          <td class="p-3.5 text-slate-200">${r.profiles?.full_name || 'Tanpa Affiliate'}</td>
           <td class="p-3.5 text-amber-300 font-semibold">${formatRupiah(r.commission_amount)}</td>
           <td class="p-3.5">
-            <select id="status-${r.id}" class="bg-[#06142c] border border-blue-400/25 rounded-lg px-2 py-1 text-xs text-white">
+            <select id="status-${r.id}" class="bg-[#0b1322] border border-white/15 rounded-lg px-2 py-1 text-xs text-white">
               ${['Terdaftar', 'DP Masuk', 'Lunas', 'Visa Terbit', 'Berangkat', 'Batal'].map(st => `<option value="${st}" ${r.status === st ? 'selected' : ''}>${st}</option>`).join('')}
             </select>
           </td>
           <td class="p-3.5">
-            <button onclick="updateJamaahStatus('${r.id}')" class="bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold">Simpan</button>
+            <button onclick="updateJamaahStatus('${r.id}')" class="bg-[#1565c0] hover:bg-[#1976d2] text-white px-3 py-1.5 rounded-lg text-xs font-bold">Simpan</button>
           </td>
         </tr>`).join('');
     }
