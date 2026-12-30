@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BSR Umroh dan Travel - Purwakarta</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    .hidden-section { display: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+  <!-- Navbar -->
+  <nav class="bg-emerald-900 text-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center space-x-2 cursor-pointer" onclick="showSection('home')">
+        <i class="fa-solid fa-kaaba text-amber-400 text-2xl"></i>
+        <div>
+          <h1 id="nav-travel-name" class="font-bold text-lg leading-tight">BSR Umroh dan Travel</h1>
+          <p class="text-xs text-emerald-200">Kantor Pusat Purwakarta</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-3 text-sm">
+        <button onclick="showSection('home')" class="hover:text-amber-300">Paket</button>
+        <button onclick="showSection('register-jamaah')" class="hover:text-amber-300">Daftar Umroh</button>
+        <span id="nav-guest-buttons">
+          <button onclick="showSection('auth')" class="bg-amber-500 hover:bg-amber-600 text-emerald-950 font-semibold px-3 py-1.5 rounded-lg">Masuk / Daftar Affiliator</button>
+        </span>
+        <span id="nav-user-buttons" class="hidden space-x-2 flex items-center">
+          <button onclick="showSection('dashboard')" class="bg-emerald-700 hover:bg-emerald-600 px-3 py-1.5 rounded-lg">Dashboard</button>
+          <button id="btn-admin-nav" onclick="showSection('admin')" class="hidden bg-amber-500 text-emerald-950 font-semibold px-3 py-1.5 rounded-lg">Admin Panel</button>
+          <button onclick="logout()" class="text-emerald-200 hover:text-white"><i class="fa-solid fa-right-from-bracket"></i></button>
+        </span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Announcement Banner -->
+  <div id="announcement-bar" class="bg-amber-400 text-emerald-950 text-center text-sm py-2 px-4 font-medium">
+    Memuat informasi...
+  </div>
+
+  <!-- SECTION: HOME & PAKET -->
+  <section id="sec-home">
+    <!-- Hero -->
+    <div id="hero-bg" class="relative bg-cover bg-center h-[420px] flex items-center justify-center text-white" style="background-image: linear-gradient(rgba(6,78,59,0.75), rgba(6,78,59,0.75)), url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1600&q=80');">
+      <div class="text-center px-4 max-w-3xl">
+        <h2 id="hero-title" class="text-3xl md:text-5xl font-bold mb-4">BSR Umroh dan Travel</h2>
+        <p id="hero-tagline" class="text-lg md:text-xl text-emerald-100 mb-6">Perjalanan Ibadah Nyaman & Amanah Bersama Kami</p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="showSection('register-jamaah')" class="bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold px-6 py-3 rounded-xl shadow-lg">Daftar Umroh Sekarang</button>
+          <a id="hero-wa-btn" href="#" target="_blank" class="bg-green-500 hover:bg-green-600 text-white font-bold px-6 py-3 rounded-xl shadow-lg flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp text-xl"></i> Hubungi Kami
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paket Umroh List -->
+    <div class="max-w-7xl mx-auto px-4 py-12">
+      <h3 class="text-2xl font-bold text-center text-emerald-900 mb-2">Pilihan Paket Umroh</h3>
+      <p class="text-center text-slate-600 mb-8">Pilih paket terbaik untuk perjalanan suci Anda dan keluarga</p>
+      <div id="packages-grid" class="grid md:grid-cols-3 gap-6">
+        <p class="text-center col-span-3 text-slate-500">Memuat paket umroh...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: FORM PENDAFTARAN JAMAAH -->
+  <section id="sec-register-jamaah" class="hidden-section max-w-2xl mx-auto px-4 py-10">
+    <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+      <h2 class="text-2xl font-bold text-emerald-900 mb-2">Formulir Pendaftaran Umroh</h2>
+      <p class="text-sm text-slate-500 mb-6">Isi data calon jamaah dengan benar. Tim BSR Umroh dan Travel akan segera menghubungi Anda.</p>
+
+      <div id="ref-badge" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-2 rounded-lg text-sm mb-4">
+        <i class="fa-solid fa-user-check mr-1"></i> Mendaftar melalui kode referral: <strong id="ref-code-display"></strong>
+      </div>
+
+      <form id="form-jamaah" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium mb-1">Nama Lengkap Calon Jamaah</label>
+          <input type="text" id="j-name" required class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-500 outline-none" />
+        </div>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium mb-1">Nomor WhatsApp</label>
+            <input type="text" id="j-phone" required placeholder="0812..." class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Email (Opsional)</label>
+            <input type="email" id="j-email" class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-500 outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Pilih Paket Umroh</label>
+          <select id="j-package" required class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-500 outline-none"></select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Kode Referral Affiliator (Jika ada)</label>
+          <input type="text" id="j-ref" placeholder="Contoh: A1B2C3" class="w-full border rounded-lg px-3 py-2 uppercase focus:ring-2 focus:ring-emerald-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Catatan Tambahan</label>
+          <textarea id="j-notes" rows="2" class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-500 outline-none"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3 rounded-xl transition">Kirim Pendaftaran</button>
+      </form>
+      <div id="jamaah-msg" class="mt-4 text-sm text-center font-medium"></div>
+    </div>
+  </section>
+
+  <!-- SECTION: AUTH (LOGIN / REGISTER AFFILIATOR) -->
+  <section id="sec-auth" class="hidden-section max-w-md mx-auto px-4 py-12">
+    <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+      <div class="flex border-b mb-6">
+        <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 pb-2 font-bold text-emerald-900 border-b-2 border-emerald-900">Masuk</button>
+        <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 pb-2 font-semibold text-slate-400">Daftar Affiliator</button>
+      </div>
+
+      <!-- Form Login -->
+      <form id="form-login" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium mb-1">Email</label>
+          <input type="email" id="login-email" required class="w-full border rounded-lg px-3 py-2" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Password</label>
+          <input type="password" id="login-password" required class="w-full border rounded-lg px-3 py-2" />
+        </div>
+        <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-2.5 rounded-lg">Masuk</button>
+      </form>
+
+      <!-- Form Register -->
+      <form id="form-register" class="hidden space-y-4">
+        <div>
+          <label class="block text-sm font-medium mb-1">Nama Lengkap</label>
+          <input type="text" id="reg-name" required class="w-full border rounded-lg px-3 py-2" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Nomor WhatsApp</label>
+          <input type="text" id="reg-phone" required class="w-full border rounded-lg px-3 py-2" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Email</label>
+          <input type="email" id="reg-email" required class="w-full border rounded-lg px-3 py-2" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Password</label>
+          <input type="password" id="reg-password" required minlength="6" class="w-full border rounded-lg px-3 py-2" />
+        </div>
+        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold py-2.5 rounded-lg">Daftar Akun</button>
+      </form>
+      <div id="auth-msg" class="mt-4 text-sm text-center font-medium"></div>
+    </div>
+  </section>
+
+  <!-- SECTION: DASHBOARD AFFILIATOR -->
+  <section id="sec-dashboard" class="hidden-section max-w-6xl mx-auto px-4 py-10">
+    <div class="mb-6 flex flex-wrap justify-between items-center gap-4">
+      <div>
+        <h2 class="text-2xl font-bold text-emerald-900">Dashboard Affiliator</h2>
+        <p class="text-slate-600 text-sm">Selamat datang, <span id="dash-user-name" class="font-semibold"></span></p>
+      </div>
+      <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl flex items-center gap-3">
+        <div>
+          <p class="text-xs text-emerald-700 font-medium">Link Pendaftaran Affiliate Anda:</p>
+          <input id="dash-ref-link" readonly class="bg-transparent font-mono text-sm font-bold text-emerald-950 w-64 outline-none" />
+        </div>
+        <button onclick="copyRefLink()" class="bg-emerald-800 text-white px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-emerald-900">Salin</button>
+      </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid md:grid-cols-3 gap-6 mb-8">
+      <div class="bg-white p-6 rounded-2xl shadow-sm border">
+        <p class="text-sm text-slate-500">Total Pendaftar</p>
+        <h3 id="stat-total-jamaah" class="text-3xl font-bold text-emerald-900 mt-1">0</h3>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-sm border">
+        <p class="text-sm text-slate-500">Sudah Berangkat</p>
+        <h3 id="stat-departed" class="text-3xl font-bold text-blue-600 mt-1">0</h3>
+      </div>
+      <div class="bg-emerald-900 text-white p-6 rounded-2xl shadow-sm">
+        <p class="text-sm text-emerald-200">Total Komisi Cair (Berangkat)</p>
+        <h3 id="stat-commission" class="text-3xl font-bold text-amber-400 mt-1">Rp 0</h3>
+      </div>
+    </div>
+
+    <!-- Table Monitoring Jamaah -->
+    <div class="bg-white rounded-2xl shadow-sm border overflow-hidden">
+      <div class="p-4 border-b font-bold text-emerald-900">Daftar Calon Jamaah Anda</div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-slate-50 text-slate-600">
+            <tr>
+              <th class="p-3">Nama Jamaah</th>
+              <th class="p-3">No. WA</th>
+              <th class="p-3">Paket</th>
+              <th class="p-3">Status Proses</th>
+              <th class="p-3">Komisi</th>
+            </tr>
+          </thead>
+          <tbody id="affiliator-table-body" class="divide-y"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: ADMIN PANEL -->
+  <section id="sec-admin" class="hidden-section max-w-7xl mx-auto px-4 py-10 space-y-8">
+    <h2 class="text-2xl font-bold text-emerald-900">Panel Admin - BSR Umroh dan Travel</h2>
+
+    <!-- Pengaturan Tampilan Web -->
+    <div class="bg-white p-6 rounded-2xl shadow-sm border">
+      <h3 class="font-bold text-lg text-emerald-900 mb-4"><i class="fa-solid fa-sliders mr-2"></i>Pengaturan Tampilan & Info Web</h3>
+      <form id="form-settings" class="grid md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-bold mb-1">Nama Travel</label>
+          <input type="text" id="set-name" class="w-full border rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Nomor WhatsApp Admin (628...)</label>
+          <input type="text" id="set-wa" class="w-full border rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Tagline Utama</label>
+          <input type="text" id="set-tagline" class="w-full border rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Alamat Kantor</label>
+          <input type="text" id="set-address" class="w-full border rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-xs font-bold mb-1">Teks Pengumuman (Banner Atas)</label>
+          <input type="text" id="set-announcement" class="w-full border rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-xs font-bold mb-1">URL Gambar Background Hero</label>
+          <input type="text" id="set-hero" class="w-full border rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div class="md:col-span-2">
+          <button type="submit" class="bg-emerald-800 hover:bg-emerald-900 text-white font-bold px-6 py-2 rounded-lg text-sm">Simpan Pengaturan Web</button>
+          <span id="settings-msg" class="ml-3 text-sm font-medium text-emerald-700"></span>
+        </div>
+      </form>
+    </div>
+
+    <!-- Manajemen Status Pendaftaran Jamaah -->
+    <div class="bg-white rounded-2xl shadow-sm border overflow-hidden">
+      <div class="p-4 border-b font-bold text-emerald-900">Kelola Semua Pendaftaran Jamaah & Komisi</div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-slate-50 text-slate-600">
+            <tr>
+              <th class="p-3">Jamaah</th>
+              <th class="p-3">Paket</th>
+              <th class="p-3">Affiliator</th>
+              <th class="p-3">Komisi (Rp)</th>
+              <th class="p-3">Status Proses</th>
+              <th class="p-3">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="admin-reg-table" class="divide-y"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-emerald-950 text-emerald-200 py-8 mt-16 text-center text-sm">
+    <p id="footer-travel-name" class="font-bold text-white text-base mb-1">BSR Umroh dan Travel</p>
+    <p id="footer-address">Kantor Pusat: Purwakarta, Jawa Barat</p>
+    <p class="mt-4 text-xs text-emerald-400">&copy; 2026 BSR Umroh dan Travel. All rights reserved.</p>
+  </footer>
+
+  <!-- Floating WA Button -->
+  <a id="floating-wa" href="#" target="_blank" class="fixed bottom-5 right-5 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-3xl z-50">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script>
+    // Konfigurasi Supabase
+    const SUPABASE_URL = "https://ijipnnhgbzwatdzbdlek.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlqaXBubmhnYnp3YXRkemJkbGVrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgzMjc3NDIsImV4cCI6MjEwMzkwMzc0Mn0.TviHZ5O25ZSif9DawhcywKD9c3d4bv3yGnLPGk6iMAU";
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let currentUser = null;
+    let currentProfile = null;
+    let packagesList = [];
+
+    const formatRupiah = (num) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num || 0);
+
+    function showSection(name) {
+      ['home', 'register-jamaah', 'auth', 'dashboard', 'admin'].forEach(s => {
+        document.getElementById(`sec-${s}`).classList.add('hidden-section');
+      });
+      document.getElementById(`sec-${name}`).classList.remove('hidden-section');
+      if (name === 'dashboard') loadAffiliatorDashboard();
+      if (name === 'admin') loadAdminPanel();
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('form-login').classList.toggle('hidden', !isLogin);
+      document.getElementById('form-register').classList.toggle('hidden', isLogin);
+      document.getElementById('tab-login').className = isLogin ? 'flex-1 pb-2 font-bold text-emerald-900 border-b-2 border-emerald-900' : 'flex-1 pb-2 font-semibold text-slate-400';
+      document.getElementById('tab-register').className = !isLogin ? 'flex-1 pb-2 font-bold text-emerald-900 border-b-2 border-emerald-900' : 'flex-1 pb-2 font-semibold text-slate-400';
+    }
+
+    // Load Pengaturan Situs
+    async function loadSettings() {
+      const { data } = await sb.from('site_settings').select('*').eq('id', 1).single();
+      if (!data) return;
+      document.getElementById('nav-travel-name').textContent = data.travel_name;
+      document.getElementById('hero-title').textContent = data.travel_name;
+      document.getElementById('hero-tagline').textContent = data.tagline;
+      document.getElementById('footer-travel-name').textContent = data.travel_name;
+      document.getElementById('footer-address').textContent = data.office_address;
+      document.getElementById('announcement-bar').textContent = data.announcement_text;
+      document.getElementById('hero-bg').style.backgroundImage = `linear-gradient(rgba(6,78,59,0.75), rgba(6,78,59,0.75)), url('${data.hero_image_url}')`;
+      const waUrl = `https://wa.me/${data.whatsapp_number}?text=${encodeURIComponent('Assalamualaikum, saya ingin bertanya tentang paket Umroh di ' + data.travel_name)}`;
+      document.getElementById('hero-wa-btn').href = waUrl;
+      document.getElementById('floating-wa').href = waUrl;
+
+      // Isi form admin
+      document.getElementById('set-name').value = data.travel_name;
+      document.getElementById('set-wa').value = data.whatsapp_number;
+      document.getElementById('set-tagline').value = data.tagline;
+      document.getElementById('set-address').value = data.office_address;
+      document.getElementById('set-announcement').value = data.announcement_text;
+      document.getElementById('set-hero').value = data.hero_image_url;
+    }
+
+    // Load Paket Umroh
+    async function loadPackages() {
+      const { data } = await sb.from('packages').select('*').eq('is_active', true).order('price');
+      packagesList = data || [];
+      const grid = document.getElementById('packages-grid');
+      const select = document.getElementById('j-package');
+      grid.innerHTML = '';
+      select.innerHTML = '';
+
+      packagesList.forEach(pkg => {
+        grid.innerHTML += `
+          <div class="bg-white rounded-2xl shadow-md border overflow-hidden flex flex-col">
+            <div class="bg-emerald-900 text-white p-5">
+              <span class="text-xs bg-amber-400 text-emerald-950 font-bold px-2 py-0.5 rounded">${pkg.duration}</span>
+              <h4 class="text-xl font-bold mt-2">${pkg.name}</h4>
+              <p class="text-2xl font-extrabold text-amber-300 mt-1">${formatRupiah(pkg.price)}</p>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between text-sm space-y-4">
+              <div class="space-y-2 text-slate-600">
+                <p><i class="fa-solid fa-hotel text-emerald-700 w-5"></i> Makkah: ${pkg.hotel_makkah || '-'}</p>
+                <p><i class="fa-solid fa-hotel text-emerald-700 w-5"></i> Madinah: ${pkg.hotel_madinah || '-'}</p>
+                <p class="pt-2 text-xs">${pkg.description || ''}</p>
+              </div>
+              <button onclick="selectPackageAndRegister('${pkg.id}')" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-2.5 rounded-xl">Daftar Paket Ini</button>
+            </div>
+          </div>`;
+        select.innerHTML += `<option value="${pkg.id}">${pkg.name} (${formatRupiah(pkg.price)})</option>`;
+      });
+    }
+
+    function selectPackageAndRegister(pkgId) {
+      document.getElementById('j-package').value = pkgId;
+      showSection('register-jamaah');
+    }
+
+    // Cek parameter ?ref= di URL
+    function checkReferralUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const ref = params.get('ref');
+      if (ref) {
+        localStorage.setItem('bsr_ref', ref.toUpperCase());
+        document.getElementById('j-ref').value = ref.toUpperCase();
+        document.getElementById('ref-code-display').textContent = ref.toUpperCase();
+        document.getElementById('ref-badge').classList.remove('hidden');
+      } else {
+        const saved = localStorage.getItem('bsr_ref');
+        if (saved) {
+          document.getElementById('j-ref').value = saved;
+          document.getElementById('ref-code-display').textContent = saved;
+          document.getElementById('ref-badge').classList.remove('hidden');
+        }
+      }
+    }
+
+    // Submit Form Pendaftaran Jamaah
+    document.getElementById('form-jamaah').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('jamaah-msg');
+      msg.textContent = 'Mengirim pendaftaran...';
+      const refCode = document.getElementById('j-ref').value.trim().toUpperCase();
+      let affiliatorId = null;
+
+      if (refCode) {
+        const { data: aff } = await sb.from('profiles').select('id').eq('referral_code', refCode).single();
+        if (aff) affiliatorId = aff.id;
+      }
+
+      const pkgId = document.getElementById('j-package').value;
+      const pkg = packagesList.find(p => p.id === pkgId);
+      const comm = pkg ? pkg.commission_amount : 0;
+
+      const { error } = await sb.from('registrations').insert([{
+        jamaah_name: document.getElementById('j-name').value,
+        phone: document.getElementById('j-phone').value,
+        email: document.getElementById('j-email').value,
+        package_id: pkgId,
+        affiliator_id: affiliatorId,
+        commission_amount: affiliatorId ? comm : 0,
+        notes: document.getElementById('j-notes').value
+      }]);
+
+      if (error) {
+        msg.className = 'mt-4 text-sm text-center font-medium text-red-600';
+        msg.textContent = 'Gagal mendaftar: ' + error.message;
+      } else {
+        msg.className = 'mt-4 text-sm text-center font-medium text-emerald-700';
+        msg.textContent = 'Alhamdulillah, pendaftaran berhasil! Tim BSR Umroh dan Travel akan segera menghubungi Anda.';
+        e.target.reset();
+      }
+    });
+
+    // Auth Logic
+    async function checkAuth() {
+      const { data: { session } } = await sb.auth.getSession();
+      currentUser = session?.user || null;
+      if (currentUser) {
+        const { data: profile } = await sb.from('profiles').select('*').eq('id', currentUser.id).single();
+        currentProfile = profile;
+        document.getElementById('nav-guest-buttons').classList.add('hidden');
+        document.getElementById('nav-user-buttons').classList.remove('hidden');
+        if (profile?.role === 'admin') {
+          document.getElementById('btn-admin-nav').classList.remove('hidden');
+        }
+      } else {
+        currentProfile = null;
+        document.getElementById('nav-guest-buttons').classList.remove('hidden');
+        document.getElementById('nav-user-buttons').classList.add('hidden');
+        document.getElementById('btn-admin-nav').classList.add('hidden');
+      }
+    }
+
+    document.getElementById('form-login').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const { error } = await sb.auth.signInWithPassword({
+        email: document.getElementById('login-email').value,
+        password: document.getElementById('login-password').value
+      });
+      if (error) {
+        document.getElementById('auth-msg').textContent = 'Login gagal: ' + error.message;
+      } else {
+        await checkAuth();
+        showSection('dashboard');
+      }
+    });
+
+    document.getElementById('form-register').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const { error } = await sb.auth.signUp({
+        email: document.getElementById('reg-email').value,
+        password: document.getElementById('reg-password').value,
+        options: {
+          data: {
+            full_name: document.getElementById('reg-name').value,
+            phone: document.getElementById('reg-phone').value
+          }
+        }
+      });
+      const msg = document.getElementById('auth-msg');
+      if (error) {
+        msg.textContent = 'Daftar gagal: ' + error.message;
+      } else {
+        msg.className = 'mt-4 text-sm text-center font-medium text-emerald-700';
+        msg.textContent = 'Pendaftaran berhasil! Silakan cek email untuk verifikasi (jika aktif) atau langsung masuk.';
+        switchAuthTab('login');
+      }
+    });
+
+    async function logout() {
+      await sb.auth.signOut();
+      await checkAuth();
+      showSection('home');
+    }
+
+    // Dashboard Affiliator
+    async function loadAffiliatorDashboard() {
+      if (!currentProfile) return;
+      document.getElementById('dash-user-name').textContent = currentProfile.full_name;
+      const baseUrl = window.location.origin + window.location.pathname;
+      document.getElementById('dash-ref-link').value = `${baseUrl}?ref=${currentProfile.referral_code}`;
+
+      const { data: regs } = await sb.from('registrations')
+        .select('*, packages(name)')
+        .eq('affiliator_id', currentProfile.id)
+        .order('created_at', { ascending: false });
+
+      const list = regs || [];
+      let totalComm = 0, departedCount = 0;
+      const tbody = document.getElementById('affiliator-table-body');
+      tbody.innerHTML = '';
+
+      list.forEach(r => {
+        if (r.status === 'Berangkat') {
+          departedCount++;
+          totalComm += Number(r.commission_amount || 0);
+        }
+        const badgeColor = r.status === 'Berangkat' ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800';
+        tbody.innerHTML += `
+          <tr>
+            <td class="p-3 font-medium">${r.jamaah_name}</td>
+            <td class="p-3">${r.phone}</td>
+            <td class="p-3">${r.packages?.name || '-'}</td>
+            <td class="p-3"><span class="px-2 py-1 rounded text-xs font-bold ${badgeColor}">${r.status}</span></td>
+            <td class="p-3 font-semibold">${r.status === 'Berangkat' ? formatRupiah(r.commission_amount) : '<span class="text-slate-400 text-xs">Menunggu Berangkat</span>'}</td>
+          </tr>`;
+      });
+
+      if (list.length === 0) tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center text-slate-400">Belum ada calon jamaah yang mendaftar lewat link Anda.</td></tr>';
+      document.getElementById('stat-total-jamaah').textContent = list.length;
+      document.getElementById('stat-departed').textContent = departedCount;
+      document.getElementById('stat-commission').textContent = formatRupiah(totalComm);
+    }
+
+    function copyRefLink() {
+      const input = document.getElementById('dash-ref-link');
+      input.select();
+      navigator.clipboard.writeText(input.value);
+      alert('Link referral berhasil disalin!');
+    }
+
+    // Admin Panel
+    document.getElementById('form-settings').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const { error } = await sb.from('site_settings').update({
+        travel_name: document.getElementById('set-name').value,
+        whatsapp_number: document.getElementById('set-wa').value,
+        tagline: document.getElementById('set-tagline').value,
+        office_address: document.getElementById('set-address').value,
+        announcement_text: document.getElementById('set-announcement').value,
+        hero_image_url: document.getElementById('set-hero').value
+      }).eq('id', 1);
+      const msg = document.getElementById('settings-msg');
+      msg.textContent = error ? 'Gagal: ' + error.message : 'Pengaturan tersimpan!';
+      if (!error) loadSettings();
+    });
+
+    async function loadAdminPanel() {
+      const { data: regs } = await sb.from('registrations')
+        .select('*, packages(name), profiles(full_name)')
+        .order('created_at', { ascending: false });
+
+      const tbody = document.getElementById('admin-reg-table');
+      tbody.innerHTML = '';
+      (regs || []).forEach(r => {
+        tbody.innerHTML += `
+          <tr>
+            <td class="p-3"><div class="font-bold">${r.jamaah_name}</div><div class="text-xs text-slate-500">${r.phone}</div></td>
+            <td class="p-3">${r.packages?.name || '-'}</td>
+            <td class="p-3">${r.profiles?.full_name || 'Tanpa Affiliate'}</td>
+            <td class="p-3">${formatRupiah(r.commission_amount)}</td>
+            <td class="p-3">
+              <select id="status-${r.id}" class="border rounded px-2 py-1 text-xs">
+                ${['Terdaftar', 'DP Masuk', 'Lunas', 'Visa Terbit', 'Berangkat', 'Batal'].map(st => `<option value="${st}" ${r.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+              </select>
+            </td>
+            <td class="p-3">
+              <button onclick="updateJamaahStatus('${r.id}')" class="bg-emerald-800 text-white px-3 py-1 rounded text-xs font-bold hover:bg-emerald-900">Simpan</button>
+            </td>
+          </tr>`;
+      });
+    }
+
+    async function updateJamaahStatus(id) {
+      const newStatus = document.getElementById(`status-${id}`).value;
+      const { error } = await sb.from('registrations').update({ status: newStatus }).eq('id', id);
+      if (error) alert('Gagal update: ' + error.message);
+      else alert('Status jamaah diperbarui menjadi: ' + newStatus);
+    }
+
+    // Init
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadSettings();
+      await loadPackages();
+      checkReferralUrl();
+      await checkAuth();
+    });
+  </script>
+</body>
+</html>
