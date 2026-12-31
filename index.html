@@ -13,34 +13,31 @@
   <style>
     body { background: #0b1322; color: #f8fafc; }
     .hidden-section { display: none; }
+    .hero-heading {
+      line-height: 1.45 !important;
+      letter-spacing: -0.01em;
+    }
   </style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
 
-  <!-- Navbar: Paket Umroh, Pendaftaran, Tentang, Affiliate -->
+  <!-- Navbar -->
   <header class="sticky top-0 z-50 bg-gradient-to-r from-[#0d47a1] via-[#1565c0] to-[#0f52ba] border-b border-blue-300/20 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 cursor-pointer shrink-0" onclick="showSection('home')">
-        <img id="brand-logo-img" src="" alt="Logo BSR" class="hidden h-11 w-auto rounded-lg object-contain" />
+        <img id="brand-logo-img" src="" alt="Logo BSR" onerror="this.classList.add('hidden'); document.getElementById('brand-logo-svg').classList.remove('hidden');" class="hidden h-11 w-11 rounded-lg object-cover bg-white/10" />
         <div id="brand-logo-svg" class="flex items-center gap-2.5">
-          <svg viewBox="0 0 110 110" class="h-11 w-11 shrink-0" aria-hidden="true">
+          <svg viewBox="0 0 110 110" class="h-10 w-10 shrink-0" aria-hidden="true">
             <rect x="28" y="34" width="6" height="24" rx="1.5" fill="#ffffff"/>
             <path d="M27 34 L31 24 L35 34 Z" fill="#ffffff"/>
             <rect x="76" y="34" width="6" height="24" rx="1.5" fill="#ffffff"/>
             <path d="M75 34 L79 24 L83 34 Z" fill="#ffffff"/>
             <polygon points="55,18 93,56 55,94 17,56" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linejoin="round"/>
-            <line x1="42" y1="36" x2="42" y2="76" stroke="#ffffff" stroke-width="5"/>
-            <line x1="55" y1="28" x2="55" y2="84" stroke="#ffffff" stroke-width="5"/>
-            <line x1="68" y1="36" x2="68" y2="76" stroke="#ffffff" stroke-width="5"/>
+            <path d="M24 72 Q58 92 94 74" fill="none" stroke="#f5b400" stroke-width="6" stroke-linecap="round"/>
           </svg>
-          <div class="leading-none">
-            <div class="relative inline-block font-black text-2xl text-white">
-              BSR
-              <svg viewBox="0 0 120 34" class="pointer-events-none absolute -top-1 -left-1 w-[115%] h-[120%]" aria-hidden="true">
-                <path d="M24 4 C42 26, 86 28, 112 16" fill="none" stroke="#e0a938" stroke-width="4.5" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div class="text-[9px] font-bold tracking-[0.26em] text-white/95 uppercase mt-0.5">TOUR &amp; TRAVEL</div>
+          <div class="leading-tight">
+            <div class="font-black text-xl sm:text-2xl text-white">BSR</div>
+            <div class="text-[9px] font-bold tracking-[0.22em] text-amber-200 uppercase">TOUR &amp; TRAVEL</div>
           </div>
         </div>
       </div>
@@ -84,10 +81,10 @@
 
   <!-- 1. PAKET UMROH (HOME) -->
   <section id="sec-home" class="flex-1">
-    <div id="hero-bg" class="relative bg-cover bg-center border-b border-white/10" style="background-image: linear-gradient(90deg, rgba(10,20,38,0.9) 0%, rgba(10,20,38,0.66) 55%, rgba(10,20,38,0.32) 100%), url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1800&q=80');">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-6">
+    <div id="hero-bg" class="relative bg-cover bg-center border-b border-white/10" style="background-image: linear-gradient(90deg, rgba(10,20,38,0.92) 0%, rgba(10,20,38,0.72) 58%, rgba(10,20,38,0.38) 100%), url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1800&q=80');">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-5">
         <div class="max-w-2xl space-y-4">
-          <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-white leading-[1.3]">
+          <h1 id="hero-title" class="hero-heading text-2xl sm:text-4xl lg:text-[40px] font-extrabold text-white">
             Pendaftaran Umroh &amp; Sistem Affiliate BSR Umroh
           </h1>
           <p id="hero-tagline" class="text-sm sm:text-base text-slate-200/95 leading-relaxed">
@@ -97,7 +94,7 @@
             <button onclick="showSection('register-jamaah')" class="bg-[#f5b400] hover:bg-[#ffca28] text-[#0b1b33] font-bold text-sm px-5 py-3 rounded-md shadow-md transition">
               Daftar Umroh Sekarang
             </button>
-            <a id="hero-wa-btn" href="#" target="_blank" class="bg-slate-900/65 hover:bg-slate-900/85 border border-white/45 text-white font-medium text-sm px-5 py-3 rounded-md backdrop-blur flex items-center gap-2 transition">
+            <a id="hero-wa-btn" href="#" target="_blank" class="bg-slate-900/70 hover:bg-slate-900/90 border border-white/45 text-white font-medium text-sm px-5 py-3 rounded-md backdrop-blur flex items-center gap-2 transition">
               <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i> Hubungi Kami (WhatsApp)
             </a>
           </div>
@@ -116,7 +113,7 @@
   <!-- 2. PENDAFTARAN JAMAAH -->
   <section id="sec-register-jamaah" class="hidden-section flex-1 max-w-3xl w-full mx-auto px-4 py-10">
     <div class="bg-[#122036] border border-blue-400/25 rounded-2xl p-6 sm:p-8 shadow-2xl">
-      <h2 class="text-2xl font-bold text-white mb-1">Formulir Pendaftaran Umroh</h2>
+      <h2 class="text-2xl font-bold text-white mb-1 leading-relaxed">Formulir Pendaftaran Umroh</h2>
       <p class="text-sm text-slate-300 mb-6">Isi data calon jamaah. Jika mendaftar lewat link affiliate, kode referral terisi otomatis.</p>
       <div id="ref-badge" class="hidden bg-blue-900/60 border border-amber-400/50 text-amber-200 px-4 py-2.5 rounded-lg text-sm mb-5">
         <i class="fa-solid fa-user-check mr-1.5"></i> Kode referral aktif: <strong id="ref-code-display"></strong>
@@ -159,7 +156,7 @@
   <!-- 3. TENTANG -->
   <section id="sec-about" class="hidden-section flex-1 max-w-4xl w-full mx-auto px-4 py-12">
     <div class="bg-[#122036] border border-white/15 rounded-2xl p-6 sm:p-8 space-y-4">
-      <h2 class="text-2xl font-bold text-white">Tentang BSR Umroh dan Travel</h2>
+      <h2 class="text-2xl font-bold text-white leading-relaxed">Tentang BSR Umroh dan Travel</h2>
       <p id="about-announcement" class="text-slate-200 leading-relaxed">
         BSR Umroh dan Travel melayani perjalanan ibadah umroh dengan pendampingan profesional, transparansi proses keberangkatan, serta program affiliate bagi mitra.
       </p>
@@ -217,11 +214,11 @@
     </div>
   </section>
 
-  <!-- 4B. DASHBOARD AFFILIATE (Muncul setelah login affiliate) -->
+  <!-- 4B. DASHBOARD AFFILIATE -->
   <section id="sec-affiliate-dashboard" class="hidden-section flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-6">
     <div class="bg-[#122036] border border-white/15 rounded-2xl p-5 flex flex-wrap justify-between items-center gap-4">
       <div>
-        <h2 class="text-xl sm:text-2xl font-bold text-white">Dashboard Affiliate</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-white leading-relaxed">Dashboard Affiliate</h2>
         <p class="text-sm text-slate-300">Selamat datang, <span id="dash-user-name" class="font-semibold text-amber-300"></span></p>
       </div>
       <div class="flex items-center gap-2 bg-[#0b1322] border border-white/15 rounded-lg px-3 py-2">
@@ -276,7 +273,7 @@
 
     let currentUser = null, currentProfile = null, packagesList = [], deferredPrompt = null;
     const fallbackPhotos = [
-      "https://images.unsplash.com/photo-1565552646864-645826960e8d?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=900&q=80",
       "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=900&q=80",
       "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=900&q=80"
     ];
@@ -330,16 +327,17 @@
 
     async function loadSettings() {
       const { data } = await sb.from('site_settings').select('*').eq('id', 1).single();
-      if (!data) return;
-      document.getElementById('hero-office').textContent = data.office_address || 'Kantor Pusat Purwakarta';
-      document.getElementById('about-address').textContent = data.office_address || 'Purwakarta, Jawa Barat';
-      if (data.announcement_text) document.getElementById('about-announcement').textContent = data.announcement_text;
-      document.getElementById('footer-travel-name').textContent = data.travel_name || 'BSR Umroh dan Travel';
-      document.getElementById('footer-address').textContent = data.office_address || 'Kantor Pusat: Purwakarta, Jawa Barat';
-      if (data.hero_image_url) {
-        document.getElementById('hero-bg').style.backgroundImage = `linear-gradient(90deg, rgba(10,20,38,0.9) 0%, rgba(10,20,38,0.66) 55%, rgba(10,20,38,0.32) 100%), url('${data.hero_image_url}')`;
+      if (data) {
+        document.getElementById('hero-office').textContent = data.office_address || 'Kantor Pusat Purwakarta';
+        document.getElementById('about-address').textContent = data.office_address || 'Purwakarta, Jawa Barat';
+        if (data.announcement_text) document.getElementById('about-announcement').textContent = data.announcement_text;
+        document.getElementById('footer-travel-name').textContent = data.travel_name || 'BSR Umroh dan Travel';
+        document.getElementById('footer-address').textContent = data.office_address || 'Kantor Pusat: Purwakarta, Jawa Barat';
+        if (data.hero_image_url) {
+          document.getElementById('hero-bg').style.backgroundImage = `linear-gradient(90deg, rgba(10,20,38,0.92) 0%, rgba(10,20,38,0.72) 58%, rgba(10,20,38,0.38) 100%), url('${data.hero_image_url}')`;
+        }
+        document.getElementById('hero-wa-btn').href = `https://wa.me/${data.whatsapp_number || '6281234567890'}`;
       }
-      document.getElementById('hero-wa-btn').href = `https://wa.me/${data.whatsapp_number || '6281234567890'}`;
       const logoUrl = localStorage.getItem('bsr_logo_url') || '';
       if (logoUrl) {
         const img = document.getElementById('brand-logo-img');
@@ -359,11 +357,11 @@
       packagesList.forEach((pkg, idx) => {
         const photo = fallbackPhotos[idx % fallbackPhotos.length];
         grid.innerHTML += `
-          <div onclick="selectPackageAndRegister('${pkg.id}')" class="group relative h-36 rounded-xl overflow-hidden border border-white/15 cursor-pointer shadow-lg bg-[#132238]">
-            <img src="${photo}" alt="${pkg.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-r from-[#0a1628]/92 via-[#0a1628]/65 to-transparent p-4 flex flex-col justify-end">
+          <div onclick="selectPackageAndRegister('${pkg.id}')" class="group relative h-36 rounded-xl overflow-hidden border border-white/15 cursor-pointer shadow-lg bg-gradient-to-br from-[#0d47a1] via-[#132238] to-[#0b1322]">
+            <img src="${photo}" alt="" loading="lazy" onerror="this.remove();" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0a1628]/95 via-[#0a1628]/70 to-[#0a1628]/25 p-4 flex flex-col justify-end">
               <h3 class="text-white font-bold text-base sm:text-lg leading-snug">${pkg.name}</h3>
-              <p class="text-slate-200 text-xs mt-1">${pkg.duration} &bull; ${formatRupiah(pkg.price)}</p>
+              <p class="text-amber-200 text-xs mt-1">${pkg.duration} &bull; ${formatRupiah(pkg.price)}</p>
             </div>
           </div>`;
         select.innerHTML += `<option value="${pkg.id}">${pkg.name} (${formatRupiah(pkg.price)})</option>`;
