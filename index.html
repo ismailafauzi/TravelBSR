@@ -3,24 +3,74 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d47a1" />
   <title>BSR Umroh &amp; Travel - Kantor Pusat Purwakarta</title>
+  <link id="favicon-link" rel="icon" type="image/svg+xml" href="" />
+  <link id="apple-icon-link" rel="apple-touch-icon" href="" />
+  <link id="manifest-link" rel="manifest" href="" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
+    :root {
+      --bsr-bg: #0b1322;
+      --bsr-blue: #0d47a1;
+      --bsr-gold: #f5b400;
+    }
     body {
-      background: #0b1322;
+      background: var(--bsr-bg);
       color: #f8fafc;
     }
     .hidden-section { display: none; }
+    @keyframes pulseRing {
+      0% { transform: scale(0.92); opacity: 0.85; }
+      70% { transform: scale(1.22); opacity: 0; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+    @keyframes shimmerBar {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(260%); }
+    }
+    .pulse-ring {
+      animation: pulseRing 1.9s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+    .shimmer-bar {
+      animation: shimmerBar 1.35s ease-in-out infinite;
+    }
   </style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
 
-  <!-- Navbar Biru Penuh (Meniru Mockup Laptop) -->
+  <!-- Splash / Loading Screen PWA -->
+  <div id="app-splash" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-gradient-to-br from-[#061226] via-[#0d47a1] to-[#081b3b] px-6 transition-opacity duration-500">
+    <div class="relative flex items-center justify-center mb-5">
+      <span class="pulse-ring absolute w-24 h-24 rounded-3xl border-2 border-amber-400/70"></span>
+      <div class="relative w-20 h-20 rounded-2xl bg-[#0a357a]/90 border border-amber-300/50 shadow-2xl flex items-center justify-center">
+        <svg viewBox="0 0 110 110" class="h-14 w-14" aria-hidden="true">
+          <rect x="28" y="34" width="6" height="24" rx="1.5" fill="#ffffff"/>
+          <path d="M27 34 L31 24 L35 34 Z" fill="#ffffff"/>
+          <rect x="76" y="34" width="6" height="24" rx="1.5" fill="#ffffff"/>
+          <path d="M75 34 L79 24 L83 34 Z" fill="#ffffff"/>
+          <polygon points="55,18 93,56 55,94 17,56" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linejoin="round"/>
+          <line x1="42" y1="36" x2="42" y2="76" stroke="#ffffff" stroke-width="5"/>
+          <line x1="55" y1="28" x2="55" y2="84" stroke="#ffffff" stroke-width="5"/>
+          <line x1="68" y1="36" x2="68" y2="76" stroke="#ffffff" stroke-width="5"/>
+        </svg>
+      </div>
+    </div>
+    <div class="text-center space-y-1">
+      <p class="text-xl font-black tracking-tight text-white">BSR <span class="text-amber-300">TOUR &amp; TRAVEL</span></p>
+      <p id="splash-status" class="text-xs text-blue-200/90 tracking-wide">Menyiapkan sistem pendaftaran &amp; affiliate...</p>
+    </div>
+    <div class="w-56 h-1.5 bg-white/15 rounded-full overflow-hidden mt-5">
+      <div class="shimmer-bar h-full w-1/2 rounded-full bg-gradient-to-r from-amber-300 via-amber-400 to-white"></div>
+    </div>
+  </div>
+
+  <!-- Navbar Biru Penuh -->
   <header class="sticky top-0 z-50 bg-gradient-to-r from-[#0d47a1] via-[#1565c0] to-[#0f52ba] border-b border-blue-300/20 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
-      <!-- Logo BSR Tour & Travel (Ikon Berlian Menara + Teks BSR & Lengkungan Emas) -->
+      <!-- Logo BSR Tour & Travel -->
       <div class="flex items-center gap-3 cursor-pointer shrink-0" onclick="showSection('home')">
         <img id="brand-logo-img" src="" alt="Logo BSR Tour & Travel" class="hidden h-11 w-auto rounded-lg object-contain" />
         <div id="brand-logo-svg" class="flex items-center gap-2.5">
@@ -58,8 +108,11 @@
         </button>
       </nav>
 
-      <!-- Tombol Masuk / Daftar -->
+      <!-- Tombol Install PWA & Masuk / Daftar -->
       <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-install-pwa" onclick="installPWA()" class="hidden sm:inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 border border-amber-300/60 text-amber-200 font-semibold text-xs px-3 py-2 rounded-md transition">
+          <i class="fa-solid fa-download"></i> Install App
+        </button>
         <div id="nav-guest-buttons">
           <button onclick="showSection('auth')" class="bg-[#f5b400] hover:bg-[#ffca28] text-[#0b1b33] font-bold text-xs sm:text-[13px] px-3.5 py-2 rounded-md shadow transition">
             Masuk / Daftar
@@ -84,17 +137,19 @@
       <button onclick="showSection('register-jamaah'); toggleMobileMenu();" class="block w-full text-left py-1.5">Pendaftaran</button>
       <button onclick="showSection('dashboard'); toggleMobileMenu();" class="block w-full text-left py-1.5">Dashboard Affiliate</button>
       <button onclick="showSection('admin'); toggleMobileMenu();" class="block w-full text-left py-1.5 text-amber-300 font-semibold">Admin Panel</button>
+      <button id="btn-install-pwa-mobile" onclick="installPWA(); toggleMobileMenu();" class="hidden w-full text-left py-1.5 text-amber-200 font-semibold">
+        <i class="fa-solid fa-download mr-1.5"></i> Install Aplikasi ke HP/Laptop
+      </button>
     </div>
   </header>
 
-  <!-- SECTION: HOME (100% Meniru Komposisi Mockup Kiri) -->
+  <!-- SECTION: HOME -->
   <section id="sec-home" class="flex-1">
-    <!-- Hero Banner Full-Bleed Ka'bah -->
-    <div id="hero-bg" class="relative bg-cover bg-center border-b border-white/10" style="background-image: linear-gradient(90deg, rgba(10,20,38,0.88) 0%, rgba(10,20,38,0.62) 52%, rgba(10,20,38,0.28) 100%), url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1800&q=80');">
+    <div id="hero-bg" class="relative bg-cover bg-center border-b border-white/10" style="background-image: linear-gradient(90deg, rgba(10,20,38,0.9) 0%, rgba(10,20,38,0.66) 55%, rgba(10,20,38,0.32) 100%), url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1800&q=80');">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20 space-y-7">
-        <div class="max-w-2xl space-y-3">
-          <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight text-white leading-[1.12]">
-            Pendaftaran Umroh &amp;<br />Sistem Affiliate BSR Umroh
+        <div class="max-w-2xl space-y-4">
+          <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-white leading-[1.3] drop-shadow">
+            Pendaftaran Umroh &amp; Sistem Affiliate BSR Umroh
           </h1>
           <p id="hero-tagline" class="text-sm sm:text-base text-slate-200/95 leading-relaxed">
             <span id="hero-office">Kantor Pusat Purwakarta</span> &bull; Bagikan Link, Raih Komisi Berkah Keberangkatan
@@ -109,8 +164,7 @@
           </div>
         </div>
 
-        <!-- Strip Horizontal Sistem Affiliate Umroh -->
-        <button onclick="showSection('dashboard')" class="w-full text-left bg-slate-900/70 hover:bg-slate-900/85 backdrop-blur-md border border-amber-400/50 rounded-xl px-5 py-4 flex items-center justify-between gap-4 transition group">
+        <button onclick="showSection('dashboard')" class="w-full text-left bg-slate-900/75 hover:bg-slate-900/90 backdrop-blur-md border border-amber-400/50 rounded-xl px-5 py-4 flex items-center justify-between gap-4 transition group">
           <div class="flex items-center gap-4 min-w-0">
             <div class="w-10 h-10 rounded-lg bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0">
               <i class="fa-solid fa-link text-lg"></i>
@@ -127,7 +181,6 @@
       </div>
     </div>
 
-    <!-- Paket Umroh Terpercaya (3 Kartu Foto seperti Mockup Kiri) -->
     <div id="packages-section" class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
       <h2 class="text-lg sm:text-xl font-bold text-white mb-4">Paket Umroh Terpercaya</h2>
       <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -139,7 +192,7 @@
   <!-- SECTION: FORM PENDAFTARAN JAMAAH -->
   <section id="sec-register-jamaah" class="hidden-section flex-1 max-w-3xl w-full mx-auto px-4 py-10">
     <div class="bg-[#122036] border border-blue-400/25 rounded-2xl p-6 sm:p-8 shadow-2xl">
-      <h2 class="text-2xl font-bold text-white mb-1">Formulir Pendaftaran Umroh</h2>
+      <h2 class="text-2xl font-bold text-white mb-1 leading-snug">Formulir Pendaftaran Umroh</h2>
       <p class="text-sm text-slate-300 mb-6">Isi data calon jamaah. Jika mendaftar lewat link affiliate, kode referral terisi otomatis.</p>
 
       <div id="ref-badge" class="hidden bg-blue-900/60 border border-amber-400/50 text-amber-200 px-4 py-2.5 rounded-lg text-sm mb-5">
@@ -154,7 +207,7 @@
         <div class="grid sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Nomor WhatsApp</label>
-            <input type="text" id="j-phone" required placeholder="085161999315" class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-4 py-2.5 text-white outline-none focus:border-amber-400" />
+            <input type="text" id="j-phone" required placeholder="0812..." class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-4 py-2.5 text-white outline-none focus:border-amber-400" />
           </div>
           <div>
             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Email (Opsional)</label>
@@ -289,7 +342,7 @@
           <input type="text" id="set-wa" class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Tagline / Teks Strip Affiliate</label>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Judul Hero</label>
           <input type="text" id="set-tagline" class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white" />
         </div>
         <div>
@@ -349,6 +402,7 @@
     let currentUser = null;
     let currentProfile = null;
     let packagesList = [];
+    let deferredPrompt = null;
 
     const fallbackPhotos = [
       "https://images.unsplash.com/photo-1565552646864-645826960e8d?auto=format&fit=crop&w=900&q=80",
@@ -357,6 +411,77 @@
     ];
 
     const formatRupiah = (num) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num || 0);
+
+    // Favicon & PWA Icon dari Logo BSR
+    function setupLogoIcons() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="24" fill="#0d47a1"/><rect x="33" y="39" width="6" height="24" rx="1.5" fill="#ffffff"/><path d="M32 39 L36 29 L40 39 Z" fill="#ffffff"/><rect x="81" y="39" width="6" height="24" rx="1.5" fill="#ffffff"/><path d="M80 39 L84 29 L88 39 Z" fill="#ffffff"/><polygon points="60,23 98,61 60,99 22,61" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linejoin="round"/><path d="M30 74 Q62 94 96 76" fill="none" stroke="#f5b400" stroke-width="6" stroke-linecap="round"/></svg>`;
+      const dataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgIcon)}`;
+      document.getElementById('favicon-link').href = dataUrl;
+      document.getElementById('apple-icon-link').href = dataUrl;
+
+      const manifest = {
+        name: "BSR Umroh & Travel",
+        short_name: "BSR Umroh",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#0b1322",
+        theme_color: "#0d47a1",
+        icons: [
+          { src: dataUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+          { src: dataUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      document.getElementById('manifest-link').href = URL.createObjectURL(manifestBlob);
+    }
+
+    function registerServiceWorker() {
+      if (!("serviceWorker" in navigator)) return;
+      const swCode = `
+        const CACHE_NAME = 'bsr-umroh-v1';
+        self.addEventListener('install', (e) => {
+          self.skipWaiting();
+        });
+        self.addEventListener('activate', (e) => {
+          e.waitUntil(self.clients.claim());
+        });
+        self.addEventListener('fetch', (event) => {
+          if (event.request.method !== 'GET') return;
+          event.respondWith(
+            fetch(event.request).catch(() => caches.match(event.request))
+          );
+        });
+      `;
+      const swBlob = new Blob([swCode], { type: "application/javascript" });
+      navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById("btn-install-pwa")?.classList.remove("hidden");
+      document.getElementById("btn-install-pwa-mobile")?.classList.remove("hidden");
+    });
+
+    async function installPWA() {
+      if (!deferredPrompt) {
+        alert("Gunakan menu browser Chrome (titik tiga → Install app / Tambahkan ke layar utama) untuk menginstal aplikasi BSR Umroh.");
+        return;
+      }
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById("btn-install-pwa")?.classList.add("hidden");
+      document.getElementById("btn-install-pwa-mobile")?.classList.add("hidden");
+    }
+
+    function hideSplash() {
+      const splash = document.getElementById("app-splash");
+      if (!splash) return;
+      document.getElementById("splash-status").textContent = "Siap digunakan";
+      splash.classList.add("opacity-0", "pointer-events-none");
+      setTimeout(() => splash.remove(), 520);
+    }
 
     function toggleMobileMenu() {
       document.getElementById('mobile-menu').classList.toggle('hidden');
@@ -406,7 +531,7 @@
         document.getElementById('footer-address').textContent = data.office_address || 'Kantor Pusat: Purwakarta, Jawa Barat';
         if (data.announcement_text) document.getElementById('announcement-bar').textContent = data.announcement_text;
         if (data.hero_image_url) {
-          document.getElementById('hero-bg').style.backgroundImage = `linear-gradient(90deg, rgba(10,20,38,0.88) 0%, rgba(10,20,38,0.62) 52%, rgba(10,20,38,0.28) 100%), url('${data.hero_image_url}')`;
+          document.getElementById('hero-bg').style.backgroundImage = `linear-gradient(90deg, rgba(10,20,38,0.9) 0%, rgba(10,20,38,0.66) 55%, rgba(10,20,38,0.32) 100%), url('${data.hero_image_url}')`;
         }
         const waUrl = `https://wa.me/${data.whatsapp_number || '6281234567890'}?text=${encodeURIComponent('Assalamualaikum, saya ingin bertanya tentang paket Umroh di ' + (data.travel_name || 'BSR Umroh dan Travel'))}`;
         document.getElementById('hero-wa-btn').href = waUrl;
@@ -434,10 +559,10 @@
       packagesList.forEach((pkg, idx) => {
         const photo = fallbackPhotos[idx % fallbackPhotos.length];
         grid.innerHTML += `
-          <div onclick="selectPackageAndRegister('${pkg.id}')" class="group relative h-32 sm:h-36 rounded-xl overflow-hidden border border-white/15 cursor-pointer shadow-lg">
+          <div onclick="selectPackageAndRegister('${pkg.id}')" class="group relative h-36 rounded-xl overflow-hidden border border-white/15 cursor-pointer shadow-lg bg-[#132238]">
             <img src="${photo}" alt="${pkg.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-r from-[#0a1628]/90 via-[#0a1628]/60 to-transparent p-4 flex flex-col justify-end">
-              <h3 class="text-white font-bold text-base sm:text-lg leading-tight">${pkg.name}</h3>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0a1628]/92 via-[#0a1628]/65 to-transparent p-4 flex flex-col justify-end">
+              <h3 class="text-white font-bold text-base sm:text-lg leading-snug">${pkg.name}</h3>
               <p class="text-slate-200 text-xs mt-1 flex items-center gap-1.5">
                 <i class="fa-solid fa-mosque text-amber-300"></i>
                 <span>${pkg.duration} &bull; ${formatRupiah(pkg.price)}</span>
@@ -609,10 +734,16 @@
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
-      await loadSettings();
-      await loadPackages();
-      checkReferralUrl();
-      await checkAuth();
+      setupLogoIcons();
+      registerServiceWorker();
+      try {
+        await loadSettings();
+        await loadPackages();
+        checkReferralUrl();
+        await checkAuth();
+      } finally {
+        setTimeout(hideSplash, 450);
+      }
     });
   </script>
 </body>
