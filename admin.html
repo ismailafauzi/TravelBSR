@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel - BSR Umroh &amp; Travel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>body { background: #0b1322; color: #f8fafc; }</style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Gate Login Admin -->
+  <section id="admin-gate" class="flex-1 flex items-center justify-center px-4 py-12">
+    <div class="w-full max-w-md bg-[#122036] border border-blue-400/25 rounded-2xl p-7 shadow-2xl">
+      <div class="text-center mb-6">
+        <span class="inline-flex w-12 h-12 rounded-xl bg-[#0d47a1] items-center justify-center text-amber-300 text-xl mb-2">
+          <i class="fa-solid fa-shield-halved"></i>
+        </span>
+        <h1 class="text-xl font-bold text-white">Login Web Admin BSR</h1>
+        <p class="text-xs text-slate-300 mt-1">Hanya akun dengan role <code>admin</code> di Supabase yang diizinkan.</p>
+      </div>
+      <form id="admin-login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Email Admin</label>
+          <input type="email" id="admin-email" required class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Password</label>
+          <input type="password" id="admin-password" required class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-white" />
+        </div>
+        <button type="submit" class="w-full bg-[#f5b400] hover:bg-[#ffca28] text-[#0b1b33] font-bold py-3 rounded-lg transition">Masuk Admin</button>
+      </form>
+      <p id="admin-login-msg" class="mt-4 text-xs text-center text-rose-300"></p>
+    </div>
+  </section>
+
+  <!-- Konten Admin -->
+  <main id="admin-app" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-8">
+    <div class="flex flex-wrap justify-between items-center gap-3 bg-[#122036] border border-white/15 rounded-2xl px-5 py-4">
+      <div>
+        <h1 class="text-xl font-bold text-white">Admin Panel — BSR Umroh &amp; Travel</h1>
+        <p id="admin-user-label" class="text-xs text-amber-300"></p>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold">Lihat Web Utama</a>
+        <button onclick="adminLogout()" class="px-3.5 py-2 rounded-lg bg-rose-600/80 hover:bg-rose-600 text-xs font-bold">Keluar</button>
+      </div>
+    </div>
+
+    <!-- Edit Tampilan, Background & No WA -->
+    <div class="bg-[#122036] border border-white/15 rounded-2xl p-6">
+      <h2 class="text-lg font-bold text-amber-300 mb-4">Edit Tampilan, Background &amp; No. WhatsApp</h2>
+      <form id="form-settings" class="grid md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Travel</label>
+          <input type="text" id="set-name" class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Nomor WhatsApp (628...)</label>
+          <input type="text" id="set-wa" class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Alamat Kantor</label>
+          <input type="text" id="set-address" class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">URL Background Hero</label>
+          <input type="text" id="set-hero" class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white" />
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Teks Tentang / Pengumuman</label>
+          <input type="text" id="set-announcement" class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white" />
+        </div>
+        <div class="md:col-span-2 flex items-center gap-3">
+          <button type="submit" class="bg-[#f5b400] text-[#0b1b33] font-bold px-6 py-2.5 rounded-lg text-sm">Simpan Pengaturan</button>
+          <span id="settings-msg" class="text-sm text-emerald-300"></span>
+        </div>
+      </form>
+    </div>
+
+    <!-- Tambah Paket Umroh -->
+    <div class="bg-[#122036] border border-white/15 rounded-2xl p-6 space-y-5">
+      <h2 class="text-lg font-bold text-amber-300">Tambah Paket Umroh</h2>
+      <form id="form-package" class="grid md:grid-cols-3 gap-4">
+        <input type="text" id="pkg-name" required placeholder="Nama Paket (mis. Umroh Hemat)" class="bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white" />
+        <input type="number" id="pkg-price" required placeholder="Harga (mis. 29500000)" class="bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white" />
+        <input type="text" id="pkg-duration" required placeholder="Durasi (mis. 9 Hari)" class="bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white" />
+        <input type="text" id="pkg-makkah" placeholder="Hotel Makkah" class="bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white" />
+        <input type="text" id="pkg-madinah" placeholder="Hotel Madinah" class="bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white" />
+        <input type="number" id="pkg-comm" required placeholder="Komisi Affiliate (mis. 1000000)" class="bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white" />
+        <input type="text" id="pkg-desc" placeholder="Deskripsi singkat" class="md:col-span-2 bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white" />
+        <button type="submit" class="bg-[#1565c0] hover:bg-[#1976d2] text-white font-bold rounded-lg py-2.5 text-sm">Tambah Paket</button>
+      </form>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-[#0b1322] text-slate-300 text-xs uppercase">
+            <tr><th class="p-3">Paket</th><th class="p-3">Durasi</th><th class="p-3">Harga</th><th class="p-3">Komisi</th><th class="p-3">Aksi</th></tr>
+          </thead>
+          <tbody id="admin-pkg-table" class="divide-y divide-white/10"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Kelola Pendaftaran Jamaah -->
+    <div class="bg-[#122036] border border-white/15 rounded-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-white/10 font-bold text-white">Kelola Status Jamaah &amp; Komisi Affiliate</div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-[#0b1322] text-slate-300 text-xs uppercase">
+            <tr><th class="p-3.5">Jamaah</th><th class="p-3.5">Paket</th><th class="p-3.5">Affiliator</th><th class="p-3.5">Komisi</th><th class="p-3.5">Status</th><th class="p-3.5">Aksi</th></tr>
+          </thead>
+          <tbody id="admin-reg-table" class="divide-y divide-white/10"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const SUPABASE_URL = "https://ijipnnhgbzwatdzbdlek.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlqaXBubmhnYnp3YXRkemJkbGVrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgzMjc3NDIsImV4cCI6MjEwMzkwMzc0Mn0.TviHZ5O25ZSif9DawhcywKD9c3d4bv3yGnLPGk6iMAU";
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const formatRupiah = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(n || 0);
+
+    async function verifyAdminSession() {
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session?.user) return;
+      const { data: profile } = await sb.from('profiles').select('*').eq('id', session.user.id).single();
+      if (profile?.role !== 'admin') {
+        document.getElementById('admin-login-msg').textContent = 'Akun ini bukan admin. Ubah role menjadi admin di tabel profiles Supabase.';
+        await sb.auth.signOut();
+        return;
+      }
+      document.getElementById('admin-gate').classList.add('hidden');
+      document.getElementById('admin-app').classList.remove('hidden');
+      document.getElementById('admin-user-label').textContent = `${profile.full_name} (${profile.email})`;
+      await loadAdminData();
+    }
+
+    document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const { error } = await sb.auth.signInWithPassword({
+        email: document.getElementById('admin-email').value.trim(),
+        password: document.getElementById('admin-password').value
+      });
+      if (error) document.getElementById('admin-login-msg').textContent = 'Login gagal: ' + error.message;
+      else await verifyAdminSession();
+    });
+
+    async function adminLogout() { await sb.auth.signOut(); location.reload(); }
+
+    async function loadAdminData() {
+      const { data: s } = await sb.from('site_settings').select('*').eq('id', 1).single();
+      if (s) {
+        document.getElementById('set-name').value = s.travel_name || '';
+        document.getElementById('set-wa').value = s.whatsapp_number || '';
+        document.getElementById('set-address').value = s.office_address || '';
+        document.getElementById('set-hero').value = s.hero_image_url || '';
+        document.getElementById('set-announcement').value = s.announcement_text || '';
+      }
+
+      const { data: pkgs } = await sb.from('packages').select('*').order('created_at', { ascending: false });
+      document.getElementById('admin-pkg-table').innerHTML = (pkgs || []).map(p => `
+        <tr>
+          <td class="p-3 font-semibold text-white">${p.name}</td>
+          <td class="p-3">${p.duration}</td>
+          <td class="p-3 text-amber-300">${formatRupiah(p.price)}</td>
+          <td class="p-3">${formatRupiah(p.commission_amount)}</td>
+          <td class="p-3"><button onclick="deletePackage('${p.id}')" class="text-rose-300 hover:underline text-xs">Hapus</button></td>
+        </tr>`).join('');
+
+      const { data: regs } = await sb.from('registrations').select('*, packages(name), profiles(full_name)').order('created_at', { ascending: false });
+      document.getElementById('admin-reg-table').innerHTML = (regs || []).map(r => `
+        <tr>
+          <td class="p-3.5"><div class="font-bold text-white">${r.jamaah_name}</div><div class="text-xs text-slate-400">${r.phone}</div></td>
+          <td class="p-3.5">${r.packages?.name || '-'}</td>
+          <td class="p-3.5">${r.profiles?.full_name || 'Tanpa Affiliate'}</td>
+          <td class="p-3.5 text-amber-300">${formatRupiah(r.commission_amount)}</td>
+          <td class="p-3.5">
+            <select id="status-${r.id}" class="bg-[#0b1322] border border-white/15 rounded-lg px-2 py-1 text-xs text-white">
+              ${['Terdaftar', 'DP Masuk', 'Lunas', 'Visa Terbit', 'Berangkat', 'Batal'].map(st => `<option value="${st}" ${r.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </td>
+          <td class="p-3.5"><button onclick="updateJamaahStatus('${r.id}')" class="bg-[#1565c0] text-white px-3 py-1.5 rounded-lg text-xs font-bold">Simpan</button></td>
+        </tr>`).join('');
+    }
+
+    document.getElementById('form-settings').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const { error } = await sb.from('site_settings').update({
+        travel_name: document.getElementById('set-name').value,
+        whatsapp_number: document.getElementById('set-wa').value,
+        office_address: document.getElementById('set-address').value,
+        hero_image_url: document.getElementById('set-hero').value,
+        announcement_text: document.getElementById('set-announcement').value
+      }).eq('id', 1);
+      document.getElementById('settings-msg').textContent = error ? 'Gagal: ' + error.message : 'Tersimpan!';
+    });
+
+    document.getElementById('form-package').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const { error } = await sb.from('packages').insert([{
+        name: document.getElementById('pkg-name').value,
+        price: Number(document.getElementById('pkg-price').value),
+        duration: document.getElementById('pkg-duration').value,
+        hotel_makkah: document.getElementById('pkg-makkah').value,
+        hotel_madinah: document.getElementById('pkg-madinah').value,
+        commission_amount: Number(document.getElementById('pkg-comm').value),
+        description: document.getElementById('pkg-desc').value,
+        is_active: true
+      }]);
+      if (error) alert('Gagal tambah paket: ' + error.message);
+      else { e.target.reset(); loadAdminData(); }
+    });
+
+    async function deletePackage(id) {
+      const { error } = await sb.from('packages').delete().eq('id', id);
+      if (error) alert('Gagal hapus: ' + error.message);
+      else loadAdminData();
+    }
+
+    async function updateJamaahStatus(id) {
+      const status = document.getElementById(`status-${id}`).value;
+      const { error } = await sb.from('registrations').update({ status }).eq('id', id);
+      alert(error ? 'Gagal update: ' + error.message : 'Status diperbarui menjadi ' + status);
+    }
+
+    window.addEventListener('DOMContentLoaded', verifyAdminSession);
+  </script>
+</body>
+</html>
