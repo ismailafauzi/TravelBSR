@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Panel - BSR Umroh &amp; Travel</title>
+  <link id="admin-favicon" rel="icon" type="image/svg+xml" href="" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -15,9 +16,16 @@
   <section id="admin-gate" class="flex-1 flex items-center justify-center px-4 py-12">
     <div class="w-full max-w-md bg-[#122036] border border-blue-400/25 rounded-2xl p-7 shadow-2xl">
       <div class="text-center mb-6">
-        <span class="inline-flex w-12 h-12 rounded-xl bg-[#0d47a1] items-center justify-center text-amber-300 text-xl mb-2">
-          <i class="fa-solid fa-shield-halved"></i>
-        </span>
+        <div class="inline-flex w-14 h-14 rounded-2xl bg-[#0d47a1] border border-amber-300/40 items-center justify-center mb-2">
+          <svg viewBox="0 0 110 110" class="h-10 w-10" aria-hidden="true">
+            <rect x="28" y="34" width="6" height="24" rx="1.5" fill="#ffffff"/>
+            <path d="M27 34 L31 24 L35 34 Z" fill="#ffffff"/>
+            <rect x="76" y="34" width="6" height="24" rx="1.5" fill="#ffffff"/>
+            <path d="M75 34 L79 24 L83 34 Z" fill="#ffffff"/>
+            <polygon points="55,18 93,56 55,94 17,56" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linejoin="round"/>
+            <path d="M24 72 Q58 92 94 74" fill="none" stroke="#f5b400" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
         <h1 class="text-xl font-bold text-white">Login Web Admin BSR</h1>
         <p class="text-xs text-slate-300 mt-1">Hanya akun dengan role <code>admin</code> di Supabase yang diizinkan.</p>
       </div>
@@ -39,9 +47,22 @@
   <!-- Konten Admin -->
   <main id="admin-app" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-8">
     <div class="flex flex-wrap justify-between items-center gap-3 bg-[#122036] border border-white/15 rounded-2xl px-5 py-4">
-      <div>
-        <h1 class="text-xl font-bold text-white">Admin Panel — BSR Umroh &amp; Travel</h1>
-        <p id="admin-user-label" class="text-xs text-amber-300"></p>
+      <div class="flex items-center gap-3">
+        <img id="admin-logo-img" src="" alt="Logo BSR" class="hidden h-11 w-auto rounded-lg object-contain" />
+        <div id="admin-logo-svg" class="flex items-center gap-2.5">
+          <svg viewBox="0 0 110 110" class="h-10 w-10 shrink-0" aria-hidden="true">
+            <rect x="28" y="34" width="6" height="24" rx="1.5" fill="#ffffff"/>
+            <path d="M27 34 L31 24 L35 34 Z" fill="#ffffff"/>
+            <rect x="76" y="34" width="6" height="24" rx="1.5" fill="#ffffff"/>
+            <path d="M75 34 L79 24 L83 34 Z" fill="#ffffff"/>
+            <polygon points="55,18 93,56 55,94 17,56" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linejoin="round"/>
+            <path d="M24 72 Q58 92 94 74" fill="none" stroke="#f5b400" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold text-white leading-tight">Admin Panel — BSR Umroh &amp; Travel</h1>
+            <p id="admin-user-label" class="text-xs text-amber-300"></p>
+          </div>
+        </div>
       </div>
       <div class="flex items-center gap-2">
         <a href="index.html" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold">Lihat Web Utama</a>
@@ -49,9 +70,9 @@
       </div>
     </div>
 
-    <!-- Edit Tampilan, Background & No WA -->
+    <!-- Edit Tampilan, Upload Background & Logo, No WA -->
     <div class="bg-[#122036] border border-white/15 rounded-2xl p-6">
-      <h2 class="text-lg font-bold text-amber-300 mb-4">Edit Tampilan, Background &amp; No. WhatsApp</h2>
+      <h2 class="text-lg font-bold text-amber-300 mb-4">Edit Tampilan, Upload Background &amp; Logo, No. WhatsApp</h2>
       <form id="form-settings" class="grid md:grid-cols-2 gap-4">
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Travel</label>
@@ -69,12 +90,24 @@
           <label class="block text-xs font-semibold text-slate-300 mb-1">URL Background Hero</label>
           <input type="text" id="set-hero" class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white" />
         </div>
-        <div class="md:col-span-2">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Upload Foto Background Web</label>
+          <input type="file" id="file-hero" accept="image/*" class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3 py-2 text-xs text-slate-200" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Upload Foto Logo BSR Web</label>
+          <input type="file" id="file-logo" accept="image/*" class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3 py-2 text-xs text-slate-200" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">URL Logo BSR (Otomatis terisi saat upload)</label>
+          <input type="text" id="set-logo" placeholder="https://.../logo-bsr.png" class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white" />
+        </div>
+        <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">Teks Tentang / Pengumuman</label>
           <input type="text" id="set-announcement" class="w-full bg-[#0b1322] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white" />
         </div>
-        <div class="md:col-span-2 flex items-center gap-3">
-          <button type="submit" class="bg-[#f5b400] text-[#0b1b33] font-bold px-6 py-2.5 rounded-lg text-sm">Simpan Pengaturan</button>
+        <div class="md:col-span-2 flex flex-wrap items-center gap-3">
+          <button type="submit" class="bg-[#f5b400] hover:bg-[#ffca28] text-[#0b1b33] font-bold px-6 py-2.5 rounded-lg text-sm">Upload &amp; Simpan Pengaturan</button>
           <span id="settings-msg" class="text-sm text-emerald-300"></span>
         </div>
       </form>
@@ -123,6 +156,29 @@
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     const formatRupiah = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(n || 0);
 
+    function setAdminFavicon(url) {
+      const fallback = `data:image/svg+xml;charset=utf-8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="24" fill="#0d47a1"/><polygon points="60,23 98,61 60,99 22,61" fill="none" stroke="#ffffff" stroke-width="6.5"/><path d="M30 74 Q62 94 96 76" fill="none" stroke="#f5b400" stroke-width="6" stroke-linecap="round"/></svg>')}`;
+      document.getElementById('admin-favicon').href = url || fallback;
+      const img = document.getElementById('admin-logo-img');
+      const svg = document.getElementById('admin-logo-svg');
+      if (url) {
+        img.src = url;
+        img.classList.remove('hidden');
+        svg.classList.add('hidden');
+      } else {
+        img.classList.add('hidden');
+        svg.classList.remove('hidden');
+      }
+    }
+
+    async function uploadAssetFile(file, prefix) {
+      const ext = (file.name.split('.').pop() || 'png').toLowerCase();
+      const path = `${prefix}-${Date.now()}.${ext}`;
+      const { error } = await sb.storage.from('assets').upload(path, file, { upsert: true });
+      if (error) throw error;
+      return sb.storage.from('assets').getPublicUrl(path).data.publicUrl;
+    }
+
     async function verifyAdminSession() {
       const { data: { session } } = await sb.auth.getSession();
       if (!session?.user) return;
@@ -159,6 +215,9 @@
         document.getElementById('set-hero').value = s.hero_image_url || '';
         document.getElementById('set-announcement').value = s.announcement_text || '';
       }
+      const savedLogo = localStorage.getItem('bsr_logo_url') || '';
+      document.getElementById('set-logo').value = savedLogo;
+      setAdminFavicon(savedLogo);
 
       const { data: pkgs } = await sb.from('packages').select('*').order('created_at', { ascending: false });
       document.getElementById('admin-pkg-table').innerHTML = (pkgs || []).map(p => `
@@ -188,14 +247,33 @@
 
     document.getElementById('form-settings').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const { error } = await sb.from('site_settings').update({
-        travel_name: document.getElementById('set-name').value,
-        whatsapp_number: document.getElementById('set-wa').value,
-        office_address: document.getElementById('set-address').value,
-        hero_image_url: document.getElementById('set-hero').value,
-        announcement_text: document.getElementById('set-announcement').value
-      }).eq('id', 1);
-      document.getElementById('settings-msg').textContent = error ? 'Gagal: ' + error.message : 'Tersimpan!';
+      const msg = document.getElementById('settings-msg');
+      msg.textContent = 'Mengupload & menyimpan...';
+      try {
+        let heroUrl = document.getElementById('set-hero').value.trim();
+        let logoUrl = document.getElementById('set-logo').value.trim();
+        const heroFile = document.getElementById('file-hero').files[0];
+        const logoFile = document.getElementById('file-logo').files[0];
+        if (heroFile) heroUrl = await uploadAssetFile(heroFile, 'hero');
+        if (logoFile) logoUrl = await uploadAssetFile(logoFile, 'logo');
+
+        localStorage.setItem('bsr_logo_url', logoUrl);
+        document.getElementById('set-hero').value = heroUrl;
+        document.getElementById('set-logo').value = logoUrl;
+        setAdminFavicon(logoUrl);
+
+        const { error } = await sb.from('site_settings').update({
+          travel_name: document.getElementById('set-name').value,
+          whatsapp_number: document.getElementById('set-wa').value,
+          office_address: document.getElementById('set-address').value,
+          hero_image_url: heroUrl,
+          announcement_text: document.getElementById('set-announcement').value
+        }).eq('id', 1);
+        if (error) throw error;
+        msg.textContent = 'Tersimpan & terupload!';
+      } catch (err) {
+        msg.textContent = 'Gagal: ' + err.message;
+      }
     });
 
     document.getElementById('form-package').addEventListener('submit', async (e) => {
@@ -226,7 +304,10 @@
       alert(error ? 'Gagal update: ' + error.message : 'Status diperbarui menjadi ' + status);
     }
 
-    window.addEventListener('DOMContentLoaded', verifyAdminSession);
+    window.addEventListener('DOMContentLoaded', () => {
+      setAdminFavicon(localStorage.getItem('bsr_logo_url') || '');
+      verifyAdminSession();
+    });
   </script>
 </body>
 </html>
